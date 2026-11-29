@@ -1345,12 +1345,15 @@ void MainForm::PrintReport() {
     HWND focused = GetActiveWindow();
     bool about = focused && focused == aboutForm.GetWindow();
     bool help = focused && focused == helpForm.GetWindow() || !about && !files && helpForm.GetWindow();
-    HWND dialog = about ? focused : window;
-    HWND edit = nullptr;
+    HWND dialog = window;
     if (about) {
-        edit = GetDlgItem(dialog, IDC_INFO_TEXT);
+        dialog = focused;
     } else if (help) {
-        edit = GetDlgItem(helpForm.GetWindow(), IDC_INFO_TEXT);
+        dialog = helpForm.GetWindow();
+    }
+    HWND edit = nullptr;
+    if (about || help) {
+        edit = GetDlgItem(dialog, IDC_INFO_TEXT);
     } else if (active && active->ready) {
         edit = active->edit;
     }
@@ -1360,8 +1363,7 @@ void MainForm::PrintReport() {
     wchar_t informationTitle[512] = L"";
     const wchar_t* title;
     if (about || help) {
-        HWND information = about ? dialog : helpForm.GetWindow();
-        GetWindowTextW(information, informationTitle, ARRAYSIZE(informationTitle));
+        GetWindowTextW(dialog, informationTitle, ARRAYSIZE(informationTitle));
         title = informationTitle;
     } else if (active->command == LibraryCommand::Read) {
         title = active->path;
