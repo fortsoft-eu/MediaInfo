@@ -2177,6 +2177,10 @@ bool MainForm::Translate(MSG* message) {
         && (activeWindow == window
             || activeWindow == helpForm.GetWindow()
             || activeWindow == aboutForm.GetWindow())) {
+        if (message->wParam == VK_F1) {
+            helpForm.Show(window);
+            return true;
+        }
         if (message->wParam == L'F' && GetKeyState(VK_CONTROL) & 0x8000) {
             findForm.Show(window);
             return true;
