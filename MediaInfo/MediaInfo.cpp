@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.0
+ * Last modified for version 1.2.3.2
  */
 
 #include "MediaInfo.h"
@@ -97,7 +97,10 @@ struct PreferencesData {
     const PreferencesCallbacks* callbacks;
     LOGFONTW font;
     UINT dpi;
+    int templateWidth;
+    int contentWidth;
     int contentHeight;
+    int horizontalPosition;
     int scrollPosition;
     int wheelRemainder;
     int originalLanguage;
@@ -204,6 +207,7 @@ static const UINT nativeDialogDpiChangedMessage = WM_APP + 25;
 static const DWORD headerByteLimit = 524288;
 
 /// Preferences refresh timer, control-subclass property and label-to-field keyboard routing.
+static const UINT preferencesEnsureVisibleMessage = WM_APP + 26;
 static const UINT_PTR preferencesTimer = 1;
 static const wchar_t preferencesControlProperty[] = L"Preferences.OriginalProc";
 static const int preferencesLabelFields[][2] = {
@@ -2413,23 +2417,76 @@ static void PlacePreferenceControlBaseline(HWND control, LONG baseline) {
         SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
-/// Limits the dialog to its monitor work area and exposes a native scrollbar only when content overflows.
-static void FitPreferencesHeight(PreferencesData& data, int contentHeight) {
+/// Moves all Preferences controls together, including controls outside the visible client area.
+static void MovePreferencesControls(HWND window, int deltaX, int deltaY) {
+    HDWP positions = BeginDeferWindowPos(24);
+    for (HWND control = GetWindow(window, GW_CHILD); control;) {
+        HWND next = GetWindow(control, GW_HWNDNEXT);
+        RECT bounds = ControlRect(control, window);
+        positions = DeferWindowPos(positions, control, nullptr, bounds.left + deltaX,
+            bounds.top + deltaY, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        control = next;
+    }
+    if (positions) {
+        EndDeferWindowPos(positions);
+    }
+    InvalidateRect(window, nullptr, TRUE);
+}
+
+/// Sets one native scroll range after fitting the Preferences viewport to its work area.
+static void SetPreferencesScrollRange(PreferencesData& data, int bar, int extent, UINT page) {
+    SCROLLINFO information = SCROLLINFO{};
+    information.cbSize = sizeof(information);
+    information.fMask = SIF_RANGE | SIF_PAGE | SIF_POS;
+    information.nMin = 0;
+    information.nMax = extent - 1;
+    information.nPage = page;
+    information.nPos = 0;
+    SetScrollInfo(data.window, bar, &information, TRUE);
+}
+
+/// Fits Preferences to the monitor work area and enables native scrollbars only where content overflows.
+static void FitPreferencesWindow(PreferencesData& data, int contentHeight) {
     RECT bounds = RECT{};
     RECT client = RECT{};
     GetWindowRect(data.window, &bounds);
     GetClientRect(data.window, &client);
     RECT work = WindowWorkArea(bounds);
-    int fullHeight = contentHeight + bounds.bottom - bounds.top - client.bottom;
-    int availableHeight = work.bottom - work.top;
-    bool scrolling = fullHeight > availableHeight;
-    LONG_PTR style = GetWindowLongPtrW(data.window, GWL_STYLE);
-    bool wasScrolling = (style & WS_VSCROLL) != 0;
-    int width = bounds.right - bounds.left
-        + (static_cast<int>(scrolling) - static_cast<int>(wasScrolling)) * GetSystemMetrics(SM_CXVSCROLL);
-    int height = scrolling ? availableHeight : fullHeight;
-    if (scrolling != wasScrolling) {
-        SetWindowLongPtrW(data.window, GWL_STYLE, scrolling ? style | WS_VSCROLL : style & ~WS_VSCROLL);
+    LONG_PTR previousStyle = GetWindowLongPtrW(data.window, GWL_STYLE);
+    int verticalWidth = GetSystemMetrics(SM_CXVSCROLL);
+    int horizontalHeight = GetSystemMetrics(SM_CYHSCROLL);
+    int frameWidth = bounds.right - bounds.left - client.right;
+    int frameHeight = bounds.bottom - bounds.top - client.bottom;
+    if (previousStyle & WS_VSCROLL) {
+        frameWidth -= verticalWidth;
+    }
+    if (previousStyle & WS_HSCROLL) {
+        frameHeight -= horizontalHeight;
+    }
+    int desiredWidth = data.contentWidth + frameWidth;
+    int desiredHeight = contentHeight + frameHeight;
+    int workWidth = work.right - work.left;
+    int workHeight = work.bottom - work.top;
+    bool horizontal = desiredWidth > workWidth;
+    bool vertical = desiredHeight > workHeight;
+    int width = 0;
+    int height = 0;
+    for (int pass = 0; pass < 3; ++pass) {
+        width = desiredWidth + (vertical ? verticalWidth : 0);
+        height = desiredHeight + (horizontal ? horizontalHeight : 0);
+        if (width > workWidth) {
+            width = workWidth;
+        }
+        if (height > workHeight) {
+            height = workHeight;
+        }
+        horizontal = width - (vertical ? verticalWidth : 0) < desiredWidth;
+        vertical = height - (horizontal ? horizontalHeight : 0) < desiredHeight;
+    }
+    LONG_PTR scrollStyle = (horizontal ? WS_HSCROLL : 0) | (vertical ? WS_VSCROLL : 0);
+    LONG_PTR style = previousStyle & ~(WS_HSCROLL | WS_VSCROLL) | scrollStyle;
+    if (style != previousStyle) {
+        SetWindowLongPtrW(data.window, GWL_STYLE, style);
     }
     int x = bounds.left;
     int y = bounds.top;
@@ -2445,65 +2502,34 @@ static void FitPreferencesHeight(PreferencesData& data, int contentHeight) {
     if (y < work.top) {
         y = work.top;
     }
-    UINT flags = SWP_NOZORDER | SWP_NOACTIVATE | (scrolling != wasScrolling ? SWP_FRAMECHANGED : 0);
+    UINT flags = SWP_NOZORDER | SWP_NOACTIVATE | (style != previousStyle ? SWP_FRAMECHANGED : 0);
     SetWindowPos(data.window, nullptr, x, y, width, height, flags);
-    data.contentHeight = scrolling ? contentHeight : 0;
-    if (scrolling) {
-        GetClientRect(data.window, &client);
-        SCROLLINFO information = SCROLLINFO{};
-        information.cbSize = sizeof(information);
-        information.fMask = SIF_RANGE | SIF_PAGE | SIF_POS;
-        information.nMin = 0;
-        information.nMax = contentHeight - 1;
-        information.nPage = client.bottom;
-        information.nPos = 0;
-        SetScrollInfo(data.window, SB_VERT, &information, TRUE);
+    data.contentHeight = contentHeight;
+    GetClientRect(data.window, &client);
+    if (horizontal) {
+        SetPreferencesScrollRange(data, SB_HORZ, data.contentWidth, client.right);
+    }
+    if (vertical) {
+        SetPreferencesScrollRange(data, SB_VERT, data.contentHeight, client.bottom);
     }
 }
 
-/// Scrolls the dialog's existing child controls within the native vertical scrollbar range.
-static bool ScrollPreferences(PreferencesData& data, int request) {
-    if (!data.contentHeight) {
+/// Clamps one Preferences scroll position and moves every child by the resulting offset.
+static bool SetPreferencesScrollPosition(PreferencesData& data, int bar, int position) {
+    LONG_PTR flag = bar == SB_HORZ ? WS_HSCROLL : WS_VSCROLL;
+    if (!(GetWindowLongPtrW(data.window, GWL_STYLE) & flag)) {
         return false;
     }
     SCROLLINFO information = SCROLLINFO{};
     information.cbSize = sizeof(information);
     information.fMask = SIF_ALL;
-    if (!GetScrollInfo(data.window, SB_VERT, &information)) {
+    if (!GetScrollInfo(data.window, bar, &information)) {
         return false;
     }
-    int position = information.nPos;
-    int line = DialogUnits(data.uiFont, 0, 12).cy;
-    if (line < 1) {
-        line = 1;
-    }
-    switch (request) {
-        case SB_LINEUP:
-            position -= line;
-            break;
-        case SB_LINEDOWN:
-            position += line;
-            break;
-        case SB_PAGEUP:
-            position -= information.nPage;
-            break;
-        case SB_PAGEDOWN:
-            position += information.nPage;
-            break;
-        case SB_THUMBPOSITION:
-        case SB_THUMBTRACK:
-            position = information.nTrackPos;
-            break;
-        case SB_TOP:
-            position = information.nMin;
-            break;
-        case SB_BOTTOM:
-            position = information.nMax;
-            break;
-        default:
-            return true;
-    }
     int maximum = information.nMax - static_cast<int>(information.nPage) + 1;
+    if (maximum < information.nMin) {
+        maximum = information.nMin;
+    }
     if (position < information.nMin) {
         position = information.nMin;
     }
@@ -2516,11 +2542,86 @@ static bool ScrollPreferences(PreferencesData& data, int request) {
     int previous = information.nPos;
     information.fMask = SIF_POS;
     information.nPos = position;
-    SetScrollInfo(data.window, SB_VERT, &information, TRUE);
-    data.scrollPosition = GetScrollPos(data.window, SB_VERT);
-    ScrollWindowEx(data.window, 0, previous - data.scrollPosition, nullptr, nullptr, nullptr, nullptr,
-        SW_SCROLLCHILDREN | SW_INVALIDATE | SW_ERASE);
+    SetScrollInfo(data.window, bar, &information, TRUE);
+    int* savedPosition = bar == SB_HORZ ? &data.horizontalPosition : &data.scrollPosition;
+    *savedPosition = GetScrollPos(data.window, bar);
+    int deltaX = bar == SB_HORZ ? previous - *savedPosition : 0;
+    int deltaY = bar == SB_VERT ? previous - *savedPosition : 0;
+    MovePreferencesControls(data.window, deltaX, deltaY);
     return true;
+}
+
+/// Applies a native horizontal or vertical scroll request to Preferences.
+static bool ScrollPreferences(PreferencesData& data, int bar, int request) {
+    SCROLLINFO information = SCROLLINFO{};
+    information.cbSize = sizeof(information);
+    information.fMask = SIF_ALL;
+    if (!GetScrollInfo(data.window, bar, &information)) {
+        return false;
+    }
+    int position = information.nPos;
+    SIZE line = DialogUnits(data.uiFont, 12, 12);
+    int distance = bar == SB_HORZ ? line.cx : line.cy;
+    if (distance < 1) {
+        distance = 1;
+    }
+    switch (request) {
+        case SB_LINELEFT:
+            position -= distance;
+            break;
+        case SB_LINERIGHT:
+            position += distance;
+            break;
+        case SB_PAGELEFT:
+            position -= information.nPage;
+            break;
+        case SB_PAGERIGHT:
+            position += information.nPage;
+            break;
+        case SB_THUMBPOSITION:
+        case SB_THUMBTRACK:
+            position = information.nTrackPos;
+            break;
+        case SB_LEFT:
+            position = information.nMin;
+            break;
+        case SB_RIGHT:
+            position = information.nMax;
+            break;
+        default:
+            return true;
+    }
+    return SetPreferencesScrollPosition(data, bar, position);
+}
+
+/// Scrolls just enough to expose the focused Preferences field without moving keyboard focus.
+static void EnsurePreferencesControlVisible(PreferencesData& data, HWND control) {
+    while (control && GetParent(control) != data.window) {
+        control = GetParent(control);
+    }
+    if (!control) {
+        return;
+    }
+    RECT bounds = ControlRect(control, data.window);
+    RECT client = RECT{};
+    GetClientRect(data.window, &client);
+    const int margin = 8;
+    int horizontal = data.horizontalPosition;
+    int vertical = data.scrollPosition;
+    if (bounds.left < margin) {
+        horizontal += bounds.left - margin;
+    } else if (bounds.right - bounds.left <= client.right - 2 * margin
+            && bounds.right > client.right - margin) {
+        horizontal += bounds.right - (client.right - margin);
+    }
+    if (bounds.top < margin) {
+        vertical += bounds.top - margin;
+    } else if (bounds.bottom - bounds.top <= client.bottom - 2 * margin
+            && bounds.bottom > client.bottom - margin) {
+        vertical += bounds.bottom - (client.bottom - margin);
+    }
+    SetPreferencesScrollPosition(data, SB_HORZ, horizontal);
+    SetPreferencesScrollPosition(data, SB_VERT, vertical);
 }
 
 /// Measures translated notes and gives the lower Preferences rows a uniform baseline step.
@@ -2624,7 +2725,7 @@ static void LayoutPreferencesVertically(PreferencesData& data, const SIZE& margi
             bottom = bounds.bottom - bounds.top;
         }
     }
-    FitPreferencesHeight(data, buttonsTop + bottom + margin.cy);
+    FitPreferencesWindow(data, buttonsTop + bottom + margin.cy);
 }
 
 /// Finds the enabled field associated with a localized Preferences label mnemonic.
@@ -2657,6 +2758,9 @@ static LRESULT CALLBACK PreferencesControlProc(HWND window, UINT message, WPARAM
     if (message == WM_NCDESTROY) {
         RemovePropW(window, preferencesControlProperty);
         SetWindowLongPtrW(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(original));
+    }
+    if (message == WM_SETFOCUS) {
+        PostMessageW(GetParent(window), preferencesEnsureVisibleMessage, reinterpret_cast<WPARAM>(window), 0);
     }
     if (message == WM_GETDLGCODE) {
         LRESULT result = CallWindowProcW(original, window, message, wParam, lParam);
@@ -2723,10 +2827,11 @@ static void OrderPreferencesLabels(HWND window) {
 /// Fits Preferences controls to localized labels, native metrics and compact dialog-unit margins.
 static void LayoutPreferences(PreferencesData& data) {
     HWND window = data.window;
-    if (data.scrollPosition) {
-        ScrollWindowEx(window, 0, data.scrollPosition, nullptr, nullptr, nullptr, nullptr,
-            SW_SCROLLCHILDREN | SW_INVALIDATE | SW_ERASE);
+    if (data.horizontalPosition || data.scrollPosition) {
+        MovePreferencesControls(window, data.horizontalPosition, data.scrollPosition);
+        data.horizontalPosition = 0;
         data.scrollPosition = 0;
+        SetScrollPos(window, SB_HORZ, 0, FALSE);
         SetScrollPos(window, SB_VERT, 0, FALSE);
     }
     HWND path = GetDlgItem(window, IDC_DLL_PATH);
@@ -2759,6 +2864,7 @@ static void LayoutPreferences(PreferencesData& data) {
     UpdateComboBoxMetrics(antialiasing);
     RECT client = RECT{};
     GetClientRect(window, &client);
+    client.right = data.contentWidth;
     SIZE margin = DialogUnits(data.uiFont, 8, 8);
     SIZE gap = DialogUnits(data.uiFont, 6, 0);
     SIZE button = DialogButtonSize(GetDlgItem(window, IDOK), IDD_PREFERENCES);
@@ -2803,12 +2909,9 @@ static void LayoutPreferences(PreferencesData& data) {
         requiredWidth = fontRequiredWidth;
     }
     if (requiredWidth > client.right) {
-        RECT bounds = RECT{};
-        GetWindowRect(window, &bounds);
-        SetWindowPos(window, nullptr, 0, 0, bounds.right - bounds.left + requiredWidth - client.right,
-            bounds.bottom - bounds.top, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
         client.right = requiredWidth;
     }
+    data.contentWidth = client.right;
     int rightButton = client.right - margin.cx - button.cx;
     int bottom = client.bottom - margin.cy - button.cy;
     RECT pathBounds = ControlRect(path, window);
@@ -2889,15 +2992,7 @@ static void LayoutPreferences(PreferencesData& data) {
     UpdateComboBoxDropDown(reportLanguage);
     UpdateComboBoxDropDown(antialiasing);
     OrderPreferencesLabels(window);
-}
-
-/// Applies the initial compact width before the first layout.
-static void ResizePreferencesWidth(const PreferencesData& data) {
-    int reduction = MulDiv(50, WindowDpi(data.window), 96);
-    RECT bounds = RECT{};
-    GetWindowRect(data.window, &bounds);
-    SetWindowPos(data.window, nullptr, 0, 0, bounds.right - bounds.left - reduction,
-        bounds.bottom - bounds.top, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+    EnsurePreferencesControlVisible(data, GetFocus());
 }
 
 /// Rebuilds antialiasing choices only when availability, captions or the pending selection differ.
@@ -2942,7 +3037,7 @@ static void UpdateSmoothingChoices(PreferencesData& data) {
     data.font.lfQuality = quality;
 }
 
-/// Uses the template font initially or refreshes the system font, then recalculates Preferences geometry.
+/// Applies the complete system message font and recalculates Preferences geometry.
 static void SetPreferencesFont(PreferencesData& data, bool updateUi) {
     HFONT font;
     if (updateUi) {
@@ -2953,20 +3048,23 @@ static void SetPreferencesFont(PreferencesData& data, bool updateUi) {
     if (!font) {
         return;
     }
-    if (updateUi) {
-        SendMessageW(data.window, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
-        for (HWND control = GetWindow(data.window, GW_CHILD);
-                control;
-                control = GetWindow(control, GW_HWNDNEXT)) {
-            SendMessageW(control, WM_SETFONT, reinterpret_cast<WPARAM>(font), TRUE);
-        }
-    }
-    if (data.ownsUiFont && data.uiFont != font) {
-        DeleteObject(data.uiFont);
-    }
+    HFONT previousFont = data.ownsUiFont && data.uiFont != font ? data.uiFont : nullptr;
     data.ownsUiFont = updateUi || data.ownsUiFont && data.uiFont == font;
     data.uiFont = font;
+    SendMessageW(data.window, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
+    for (HWND control = GetWindow(data.window, GW_CHILD);
+            control;
+            control = GetWindow(control, GW_HWNDNEXT)) {
+        SendMessageW(control, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
+    }
+    if (previousFont != nullptr) {
+        DeleteObject(previousFont);
+    }
+    RECT content = RECT{ 0, 0, data.templateWidth, 0 };
+    MapDialogRect(data.window, &content);
+    data.contentWidth = content.right - MulDiv(50, WindowDpi(data.window), 96);
     LayoutPreferences(data);
+    RedrawWindow(data.window, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN);
 }
 
 /// Describes the pending report font and disables Default when the default font is already selected.
@@ -3261,14 +3359,14 @@ static INT_PTR CALLBACK PreferencesProc(HWND window, UINT message, WPARAM wParam
         PopulateLanguages(*data);
         SetPreferencesLabels(*data);
         UpdateSmoothingChoices(*data);
-        ResizePreferencesWidth(*data);
-        SetPreferencesFont(*data, false);
+        SetPreferencesFont(*data, true);
         UpdateFontButtons(*data);
         if (!InstallPreferencesControlHandlers(window)
                 || !data->placement->Attach(window, "PreferencesWindow")) {
             EndDialog(window, -1);
             return TRUE;
         }
+        LayoutPreferences(*data);
         data->applyPending = false;
         UpdateApplyButton(*data);
         SetTimer(window, preferencesTimer, 100, nullptr);
@@ -3277,16 +3375,29 @@ static INT_PTR CALLBACK PreferencesProc(HWND window, UINT message, WPARAM wParam
     if (!data) {
         return FALSE;
     }
-    if (message == WM_VSCROLL && !lParam && ScrollPreferences(*data, LOWORD(wParam))) {
+    if (message == WM_VSCROLL && !lParam && ScrollPreferences(*data, SB_VERT, LOWORD(wParam))) {
         return TRUE;
     }
-    if (message == WM_MOUSEWHEEL && data->contentHeight) {
+    if (message == WM_HSCROLL && !lParam && ScrollPreferences(*data, SB_HORZ, LOWORD(wParam))) {
+        return TRUE;
+    }
+    if (message == preferencesEnsureVisibleMessage) {
+        EnsurePreferencesControlVisible(*data, reinterpret_cast<HWND>(wParam));
+        return TRUE;
+    }
+    if (message == WM_EXITSIZEMOVE) {
+        LayoutPreferences(*data);
+        return TRUE;
+    }
+    LONG_PTR style = GetWindowLongPtrW(window, GWL_STYLE);
+    if (message == WM_MOUSEWHEEL && style & (WS_HSCROLL | WS_VSCROLL)) {
+        int bar = LOWORD(wParam) & MK_SHIFT && style & WS_HSCROLL ? SB_HORZ : SB_VERT;
         data->wheelRemainder += static_cast<short>(HIWORD(wParam));
         int steps = data->wheelRemainder / WHEEL_DELTA;
         data->wheelRemainder %= WHEEL_DELTA;
         int count = steps > 0 ? steps : -steps;
         for (int index = 0; index < count * 3; ++index) {
-            ScrollPreferences(*data, steps > 0 ? SB_LINEUP : SB_LINEDOWN);
+            ScrollPreferences(*data, bar, steps > 0 ? SB_LINELEFT : SB_LINERIGHT);
         }
         return TRUE;
     }
@@ -3308,7 +3419,7 @@ static INT_PTR CALLBACK PreferencesProc(HWND window, UINT message, WPARAM wParam
     }
     if (message == nativeDialogDpiChangedMessage) {
         UpdateSmoothingChoices(*data);
-        SetPreferencesFont(*data, false);
+        SetPreferencesFont(*data, true);
         UpdateFontButtons(*data);
         UpdateApplyButton(*data);
         return TRUE;
@@ -3419,6 +3530,7 @@ bool ShowPreferences(HWND owner, MediaInfoLibrary& library, PersistWindowState& 
     if (!definition) {
         return false;
     }
+    data.templateWidth = reinterpret_cast<const short*>(definition)[11];
     INT_PTR result = DialogBoxIndirectParamW(instance, definition, owner, PreferencesProc,
         reinterpret_cast<LPARAM>(&data));
     HeapFree(GetProcessHeap(), 0, definition);

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.0
+ * Last modified for version 1.2.3.2
  */
 
 #include "HelpForm.h"
@@ -142,7 +142,7 @@ bool HelpForm::ApplyStyle(bool updateFont) {
     }
     HFONT font;
     if (updateFont) {
-        font = CreateSystemDialogFont(window);
+        font = CreateUiFont(window);
     } else {
         font = reinterpret_cast<HFONT>(SendMessageW(window, WM_GETFONT, 0, 0));
     }
@@ -215,7 +215,7 @@ bool HelpForm::Initialize() {
     uiFont = reinterpret_cast<HFONT>(SendMessageW(window, WM_GETFONT, 0, 0));
     initialized = true;
     HWND edit = GetDlgItem(window, IDC_INFO_TEXT);
-    if (!InstallSelectionEditHandler(edit) || !ApplyStyle(false)) {
+    if (!InstallSelectionEditHandler(edit) || !ApplyStyle(true)) {
         return false;
     }
     SendMessageW(edit, EM_SETLIMITTEXT, 0x7FFFFFFE, 0);
@@ -286,7 +286,7 @@ INT_PTR CALLBACK HelpForm::DialogProc(HWND window, UINT message, WPARAM wParam, 
         case WM_DPICHANGED:
             return owner->HandleDpiChange(lParam);
         case nativeDialogDpiChangedMessage:
-            owner->ApplyStyle(false);
+            owner->ApplyStyle(true);
             return TRUE;
         case WM_CLOSE:
             owner->Close();

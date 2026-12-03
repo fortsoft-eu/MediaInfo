@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.0
+ * Last modified for version 1.2.3.2
  */
 
 #include "AboutForm.h"
@@ -548,7 +548,7 @@ bool AboutForm::ApplyStyle(bool updateFont) {
     }
     HFONT font;
     if (updateFont) {
-        font = CreateSystemDialogFont(window);
+        font = CreateUiFont(window);
     } else {
         font = reinterpret_cast<HFONT>(SendMessageW(window, WM_GETFONT, 0, 0));
     }
@@ -787,7 +787,7 @@ INT_PTR AboutForm::HandleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
         return FALSE;
     }
     if (message == nativeDialogDpiChangedMessage) {
-        ApplyStyle(false);
+        ApplyStyle(true);
         return TRUE;
     }
     if (message == WM_DESTROY) {
@@ -848,7 +848,7 @@ bool AboutForm::Initialize() {
     };
     initialized = true;
     HWND edit = GetDlgItem(window, IDC_INFO_TEXT);
-    if (!InstallSelectionEditHandler(edit) || !ApplyStyle(false)) {
+    if (!InstallSelectionEditHandler(edit) || !ApplyStyle(true)) {
         return false;
     }
     SendMessageW(edit, EM_SETLIMITTEXT, 0x7FFFFFFE, 0);
