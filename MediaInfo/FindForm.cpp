@@ -60,14 +60,14 @@ static const WORD* SkipDialogTemplateString(const WORD* value) {
     return value + 1;
 }
 
-/// Lets Windows map authored control dimensions using the current native dialog font.
-static SIZE DialogResourceControlSize(HWND window, int resourceId, int id) {
+/// Lets Windows map a control's authored minimum width using the current native dialog font.
+static LONG DialogResourceControlWidth(HWND window, int resourceId, int id) {
     HINSTANCE hInstance = GetModuleHandleW(nullptr);
     HRSRC resource = FindResourceW(hInstance, MAKEINTRESOURCEW(resourceId), RT_DIALOG);
     HGLOBAL loaded = resource == nullptr ? nullptr : LoadResource(hInstance, resource);
     const WORD* definition = loaded == nullptr ? nullptr : static_cast<const WORD*>(LockResource(loaded));
     if (definition == nullptr || SizeofResource(hInstance, resource) < 26 || definition[1] != 0xFFFF) {
-        return SIZE{};
+        return 0;
     }
     WORD count = definition[8];
     const WORD* item = SkipDialogTemplateString(definition + 13);
@@ -80,22 +80,22 @@ static SIZE DialogResourceControlSize(HWND window, int resourceId, int id) {
         item = reinterpret_cast<const WORD*>(reinterpret_cast<UINT_PTR>(item) + 3 & ~UINT_PTR{ 3 });
         int controlId = item[10] | item[11] << 16;
         if (controlId == id) {
-            RECT bounds = RECT{ 0, 0, static_cast<short>(item[8]), static_cast<short>(item[9]) };
+            RECT bounds = RECT{ 0, 0, static_cast<short>(item[8]), 0 };
             MapDialogRect(window, &bounds);
-            return SIZE{ bounds.right, bounds.bottom };
+            return bounds.right;
         }
         item = SkipDialogTemplateString(item + 12);
         item = SkipDialogTemplateString(item);
         WORD bytes = *item++;
         item = reinterpret_cast<const WORD*>(reinterpret_cast<const BYTE*>(item) + bytes);
     }
-    return SIZE{};
+    return 0;
 }
 
 /// Fits localized button text above its template width while preserving the current native height.
 static SIZE DialogButtonSize(HWND button, int resourceId) {
     HWND parent = GetParent(button);
-    SIZE minimum = DialogResourceControlSize(parent, resourceId, GetDlgCtrlID(button));
+    LONG width = DialogResourceControlWidth(parent, resourceId, GetDlgCtrlID(button));
     SIZE size{};
     if (!SendMessageW(button, BCM_GETIDEALSIZE, 0, reinterpret_cast<LPARAM>(&size))) {
         HDC dc = GetDC(button);
@@ -117,15 +117,12 @@ static SIZE DialogButtonSize(HWND button, int resourceId) {
             ReleaseDC(button, dc);
         }
     }
-    if (size.cx < minimum.cx) {
-        size.cx = minimum.cx;
+    if (size.cx < width) {
+        size.cx = width;
     }
     RECT bounds{};
     GetWindowRect(button, &bounds);
     size.cy = bounds.bottom - bounds.top;
-    if (GetProcAddress(GetModuleHandleW(L"user32.dll"), "GetDialogDpiChangeBehavior") == nullptr) {
-        size.cy = minimum.cy;
-    }
     return size;
 }
 
