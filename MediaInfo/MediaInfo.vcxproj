@@ -341,4 +341,32 @@
     <None Include="..\license.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ItemGroup Label="PrepareResources">
+    <PreparePack Include="Resources\lib\26.10\MediaInfo.dll">
+      <Destination>MediaInfo2610.packed</Destination>
+    </PreparePack>
+    <PreparePack Include="Resources\lib\21.03\MediaInfo.dll">
+      <Destination>MediaInfo2103.packed</Destination>
+    </PreparePack>
+    <PreparePack Include="Resources\lib\0.7.60\MediaInfo.dll">
+      <Destination>MediaInfo0760.packed</Destination>
+    </PreparePack>
+    <PreparePack Include="Resources\lib\26.10\libcurl.dll">
+      <Destination>libcurl.packed</Destination>
+    </PreparePack>
+    <PreparePack Include="Resources\lib\21.03\libcurl.dll">
+      <Destination>libcurlXP.packed</Destination>
+    </PreparePack>
+    <PreparePack Include="Resources\lib\libwebp.dll">
+      <Destination>libwebp.packed</Destination>
+    </PreparePack>
+    <PrepareUtf16License Include="..\license.txt">
+      <StrictUtf8>true</StrictUtf8>
+    </PrepareUtf16License>
+    <PrepareReportLanguages Include="Resources\lang">
+      <Order>cs;en;de;fr;es;it;pt;pt-BR;pl;sk;da;sv;tr;lt;hu;nl;ro;gr;hr;ca;eu;gl;sq;be;bg;uk;ru;ar;fa;hy;id;ja;ka;ko;th;zh-CN;zh-HK;zh-TW</Order>
+      <DefaultLanguage>en</DefaultLanguage>
+      <FirstResourceId>2000</FirstResourceId>
+    </PrepareReportLanguages>
+  </ItemGroup>
 </Project>
