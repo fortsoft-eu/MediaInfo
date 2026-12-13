@@ -21,12 +21,12 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.0
+ * Last modified for version 1.2.3.3
  */
 
 #pragma once
 
-#include "MediaInfo.h"
+#include <windows.h>
 #include "PersistWindowState.h"
 
 /// Stores one session-only search expression together with its six matching options.

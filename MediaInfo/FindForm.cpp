@@ -21,13 +21,13 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.2
+ * Last modified for version 1.2.3.3
  */
 
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include "FindForm.h"
-#include "MainForm.h"
+#include APPLICATION_HEADER
 #include "RegexSearch.h"
 #include "ComboBoxSupport.h"
 #include "SelectionEdit.h"

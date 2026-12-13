@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.3
+ * Last modified for version 1.2.3.3
  */
 
 #pragma once
@@ -29,7 +29,7 @@
 #include <windows.h>
 #include "PersistWindowState.h"
 
-/// Hosts modeless Help with saved placement and one visible instance across viewer processes.
+/// Hosts modeless Help with native controls and saved placement.
 class HelpForm {
 
 private:
@@ -41,13 +41,14 @@ private:
     bool initialized;
 
     /// Help-window placement and cross-process instance handling.
-    PersistWindowState placement;
+    PersistWindowState savedPlacement;
+    PersistWindowState* placement;
 
     /// Refreshes caption icons and applies the current system message font to the text and Close button.
     bool ApplyStyle(bool updateFont = true);
 
     /// Fits the Help edit, Close button and size grip to the current client area.
-    void Layout();
+    void Layout() const;
 
     /// Applies the suggested DPI-change bounds, rebuilds fonts and updates the dialog layout.
     INT_PTR HandleDpiChange(LPARAM lParam);
@@ -65,17 +66,17 @@ public:
     /// Closes Help and releases its owned font.
     ~HelpForm();
 
-    /// Shows the independently minimizable Help form or activates its existing instance.
-    void Show(HWND owner);
+    /// Shows or activates modeless Help, optionally using an application-maintained placement tracker.
+    void Show(HWND owner, PersistWindowState* state = nullptr);
 
     /// Closes the active modeless dialog.
-    void Close();
+    void Close() const;
 
     /// Refreshes the localized title, Close button and Help contents.
-    void RefreshLanguage();
+    void RefreshLanguage() const;
 
     /// Routes modeless keyboard input through the native dialog manager.
-    bool Translate(MSG* message);
+    bool Translate(MSG* message) const;
 
     /// Returns the dialog handle, or null when it is closed.
     HWND GetWindow() const;

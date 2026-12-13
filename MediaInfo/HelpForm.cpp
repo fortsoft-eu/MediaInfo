@@ -21,12 +21,19 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.2
+ * Last modified for version 1.2.3.3
  */
 
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+
 #include "HelpForm.h"
-#include "MainForm.h"
-#include "Localization.h"
+#include APPLICATION_HEADER
 #include "SelectionEdit.h"
 #include "SystemDialogTemplate.h"
 #include "resource.h"
@@ -118,11 +125,12 @@ static SIZE DialogButtonSize(HWND button, int resourceId) {
 
 /// Initializes an unopened modeless Help form and its font state.
 HelpForm::HelpForm()
-        : window(nullptr), 
+        : window(nullptr),
         ownerWindow(nullptr),
         uiFont(nullptr),
         ownsUiFont(false),
-        initialized(false) {}
+        initialized(false),
+        placement(&savedPlacement) {}
 
 /// Closes Help and releases its owned font.
 HelpForm::~HelpForm() {
@@ -150,11 +158,7 @@ bool HelpForm::ApplyStyle(bool updateFont) {
     ownsUiFont = updateFont || ownsUiFont && uiFont == font;
     uiFont = font;
     SendMessageW(window, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
-    const int ids[] = {
-        IDC_INFO_TEXT,
-        IDOK,
-        IDC_INFO_GRIP
-    };
+    const int ids[] = { ID_INFO_TEXT, ID_INFO_CLOSE, ID_INFO_SIZE_GRIP };
     for (int id : ids) {
         HWND control = GetDlgItem(window, id);
         if (control == nullptr) {
@@ -165,45 +169,41 @@ bool HelpForm::ApplyStyle(bool updateFont) {
     if (previousFont != nullptr) {
         DeleteObject(previousFont);
     }
-    UpdateWindowIcons(window, IDI_MEDIAINFO);
+    ApplyHelpFormStyle(window);
     Layout();
     RedrawWindow(window, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN);
     return true;
 }
 
 /// Fits the Help edit, Close button and size grip to the current client area.
-void HelpForm::Layout() {
+void HelpForm::Layout() const {
     if (!initialized || IsIconic(window)) {
         return;
     }
     RECT client = RECT{};
     GetClientRect(window, &client);
     SIZE margin = DialogUnits(uiFont, 8, 8);
-    SIZE button = DialogButtonSize(GetDlgItem(window, IDOK), IDD_HELP);
+    SIZE button = DialogButtonSize(GetDlgItem(window, ID_INFO_CLOSE), IDD_HELP);
     SIZE gap = DialogUnits(uiFont, 4, 6);
     int textTop = margin.cy;
     int buttonY = client.bottom - margin.cy - button.cy;
-    PlaceControl(GetDlgItem(window, IDOK), client.right - margin.cx - button.cx, buttonY, button.cx,
-        button.cy);
-    PlaceControl(GetDlgItem(window, IDC_INFO_TEXT), margin.cx, textTop, client.right - 2 * margin.cx,
+    PlaceControl(GetDlgItem(window, ID_INFO_CLOSE), client.right - margin.cx - button.cx, buttonY,
+        button.cx, button.cy);
+    PlaceControl(GetDlgItem(window, ID_INFO_TEXT), margin.cx, textTop, client.right - 2 * margin.cx,
         buttonY - gap.cy - textTop);
     int gripWidth = GetSystemMetrics(SM_CXVSCROLL);
     int gripHeight = GetSystemMetrics(SM_CYHSCROLL);
-    SetWindowPos(GetDlgItem(window, IDC_INFO_GRIP), HWND_BOTTOM,
+    SetWindowPos(GetDlgItem(window, ID_INFO_SIZE_GRIP), HWND_BOTTOM,
         client.right - gripWidth, client.bottom - gripHeight, gripWidth, gripHeight,
         SWP_NOACTIVATE | (IsZoomed(window) ? SWP_HIDEWINDOW : SWP_SHOWWINDOW));
 }
 
 /// Refreshes the localized title, Close button and Help contents.
-void HelpForm::RefreshLanguage() {
+void HelpForm::RefreshLanguage() const {
     if (!window) {
         return;
     }
-    wchar_t title[512];
-    wsprintfW(title, T(TXT_HELP_TITLE), GetApplicationName());
-    SetWindowTextW(window, title);
-    SetDlgItemTextW(window, IDOK, T(TXT_CLOSE));
-    SetDlgItemTextW(window, IDC_INFO_TEXT, LocalizedHelpText());
+    RefreshHelpForm(window, ownerWindow);
     Layout();
 }
 
@@ -211,17 +211,12 @@ void HelpForm::RefreshLanguage() {
 bool HelpForm::Initialize() {
     uiFont = reinterpret_cast<HFONT>(SendMessageW(window, WM_GETFONT, 0, 0));
     initialized = true;
-    HWND edit = GetDlgItem(window, IDC_INFO_TEXT);
-    if (!InstallSelectionEditHandler(edit) || !ApplyStyle(true)) {
+    HWND edit = GetDlgItem(window, ID_INFO_TEXT);
+    if (!InstallSelectionEditHandler(edit) || !ApplyStyle(false)) {
         return false;
     }
     SendMessageW(edit, EM_SETLIMITTEXT, 0x7FFFFFFE, 0);
-    InstallInformationWordBreak(edit);
-    SetWindowTextW(edit, LocalizedHelpText());
-    RefreshLanguage();
-    placement.SetSingleInstance(true);
-    placement.SetUseWindowsDefaultSize(false);
-    if (!placement.Attach(window, "HelpWindow")) {
+    if (!InitializeHelpForm(window, ownerWindow, *placement)) {
         return false;
     }
     Layout();
@@ -230,7 +225,8 @@ bool HelpForm::Initialize() {
 
 /// Applies the suggested DPI-change bounds, rebuilds fonts and updates the dialog layout.
 INT_PTR HelpForm::HandleDpiChange(LPARAM lParam) {
-    if (GetProcAddress(GetModuleHandleW(L"user32.dll"), "GetDialogDpiChangeBehavior") != nullptr) {
+    HMODULE module = GetModuleHandleW(L"user32.dll");
+    if (module != nullptr && GetProcAddress(module, "GetDialogDpiChangeBehavior") != nullptr) {
         PostMessageW(window, nativeDialogDpiChangedMessage, 0, 0);
         return FALSE;
     }
@@ -248,24 +244,25 @@ INT_PTR CALLBACK HelpForm::DialogProc(HWND window, UINT message, WPARAM wParam, 
         owner = reinterpret_cast<HelpForm*>(lParam);
         owner->window = window;
         SetWindowLongPtrW(window, DWLP_USER, reinterpret_cast<LONG_PTR>(owner));
+        HandleHelpFormMessage(window, owner->ownerWindow, *owner->placement, message, wParam, lParam);
         if (!owner->Initialize()) {
             owner->Close();
             return FALSE;
         }
-        SetFocus(GetDlgItem(window, IDOK));
+        SetFocus(GetDlgItem(window, ID_INFO_CLOSE));
         return FALSE;
     }
     if (!owner) {
         return FALSE;
     }
+    INT_PTR result = HandleHelpFormMessage(window, owner->ownerWindow, *owner->placement, message,
+        wParam, lParam);
+    if (result != FALSE) {
+        return result;
+    }
     switch (message) {
-        case WM_CTLCOLORDLG:
-            if (!AreVisualStylesActive()) {
-                return reinterpret_cast<INT_PTR>(GetSysColorBrush(COLOR_BTNFACE));
-            }
-            break;
         case WM_COMMAND:
-            if (LOWORD(wParam) == IDOK || LOWORD(wParam) == IDCANCEL) {
+            if (LOWORD(wParam) == ID_INFO_CLOSE || LOWORD(wParam) == IDCANCEL) {
                 owner->Close();
                 return TRUE;
             }
@@ -283,14 +280,12 @@ INT_PTR CALLBACK HelpForm::DialogProc(HWND window, UINT message, WPARAM wParam, 
         case WM_DPICHANGED:
             return owner->HandleDpiChange(lParam);
         case nativeDialogDpiChangedMessage:
-            owner->ApplyStyle(true);
+            owner->ApplyStyle(false);
             return TRUE;
         case WM_CLOSE:
             owner->Close();
             return TRUE;
         case WM_NCDESTROY:
-            ClearWindowIcons(window);
-            ResetInformationWordBreak();
             if (owner->ownsUiFont) {
                 DeleteObject(owner->uiFont);
             }
@@ -298,23 +293,22 @@ INT_PTR CALLBACK HelpForm::DialogProc(HWND window, UINT message, WPARAM wParam, 
             owner->ownsUiFont = false;
             owner->initialized = false;
             owner->window = nullptr;
-            if (IsWindow(owner->ownerWindow)) {
-                SendMessageW(owner->ownerWindow, helpVisibilityChangedMessage, 0, 0);
-            }
+            HelpFormVisibilityChanged(nullptr, owner->ownerWindow);
             break;
     }
     return FALSE;
 }
 
 /// Shows the independently minimizable Help form or activates its existing instance.
-void HelpForm::Show(HWND owner) {
+void HelpForm::Show(HWND owner, PersistWindowState* state) {
     ownerWindow = owner;
     if (window) {
-        placement.BringToFront();
+        placement->BringToFront();
         return;
     }
+    placement = state == nullptr ? &savedPlacement : state;
     HINSTANCE instance = GetModuleHandleW(nullptr);
-    DLGTEMPLATE* definition = LoadSystemDialogTemplate(instance, IDD_HELP, owner);
+    DLGTEMPLATE* definition = LoadHelpFormTemplate(instance, owner);
     if (!definition) {
         return;
     }
@@ -322,20 +316,20 @@ void HelpForm::Show(HWND owner) {
         reinterpret_cast<LPARAM>(this));
     HeapFree(GetProcessHeap(), 0, definition);
     if (created && window) {
-        placement.Show();
-        SendMessageW(ownerWindow, helpVisibilityChangedMessage, 0, 0);
+        placement->Show();
+        HelpFormVisibilityChanged(window, ownerWindow);
     }
 }
 
 /// Closes the active modeless dialog.
-void HelpForm::Close() {
+void HelpForm::Close() const {
     if (window) {
         DestroyWindow(window);
     }
 }
 
 /// Routes modeless keyboard input through the native dialog manager.
-bool HelpForm::Translate(MSG* message) {
+bool HelpForm::Translate(MSG* message) const {
     return window
         && (message->hwnd == window || IsChild(window, message->hwnd))
         && IsDialogMessageW(window, message);

@@ -44,7 +44,7 @@
       <ExceptionHandling>false</ExceptionHandling>
       <RuntimeTypeInfo>false</RuntimeTypeInfo>
       <EnableEnhancedInstructionSet Condition="'$(Platform)'=='Win32'">NoExtensions</EnableEnhancedInstructionSet>
-      <PreprocessorDefinitions>WIN32;_WINDOWS;UNICODE;_UNICODE;WINVER=0x0400;_WIN32_WINNT=0x0400;NOMINMAX=;WIN32_LEAN_AND_MEAN=;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>APPLICATION_HEADER=&quot;MainForm.h&quot;;WIN32;_WINDOWS;UNICODE;_UNICODE;WINVER=0x0400;_WIN32_WINNT=0x0400;NOMINMAX=;WIN32_LEAN_AND_MEAN=;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <OmitDefaultLibName>true</OmitDefaultLibName>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <AdditionalOptions>/Gs999999 %(AdditionalOptions)</AdditionalOptions>
@@ -99,7 +99,9 @@
     <ClCompile Include="PrintSettings.cpp" />
     <ClCompile Include="ModernPrintDialog.cpp" />
     <ClCompile Include="PersistWindowState.cpp" />
-    <ClCompile Include="HelpForm.cpp" />
+    <ClCompile Include="HelpForm.cpp">
+      <PreprocessorDefinitions>ID_INFO_TEXT=IDC_INFO_TEXT;ID_INFO_CLOSE=IDOK;ID_INFO_SIZE_GRIP=IDC_INFO_GRIP;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
     <ClCompile Include="FindForm.cpp" />
     <ClCompile Include="RegexSearch.cpp" />
     <ClCompile Include="PcreRuntime.c">

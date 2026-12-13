@@ -21,13 +21,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.2
+ * Last modified for version 1.2.3.3
  */
 
 #include "MediaInfo.h"
 #include "MainForm.h"
 #include "PrintSettings.h"
 #include "LibraryWorker.h"
+#include "LibrarySupport.h"
 #include "Localization.h"
 #include "SettingsStorage.h"
 #include "PersistWindowState.h"
@@ -3673,4 +3674,125 @@ extern "C" void WINAPI Start() {
         LocalFree(arguments);
     }
     ExitProcess(result);
+}
+
+/// Returns a borrowed string from the declared version-resource translation tables, or ? if unavailable.
+static const wchar_t* GetApplicationString(const BYTE* data, const wchar_t* entry) {
+    WORD* translations = nullptr;
+    UINT translationBytes = 0;
+    if (!data) {
+        return L"?";
+    }
+    BOOL result = VerQueryValueW(data, L"\\VarFileInfo\\Translation",
+        reinterpret_cast<void**>(&translations), &translationBytes);
+    if (!result || !translations) {
+        return L"?";
+    }
+    for (UINT index = 0; index + 1 < translationBytes / sizeof(WORD); index += 2) {
+        wchar_t query[64];
+        wsprintfW(query, L"\\StringFileInfo\\%04X%04X\\%s", translations[index],
+            translations[index + 1], entry);
+        wchar_t* name = nullptr;
+        UINT length = 0;
+        result = VerQueryValueW(data, query, reinterpret_cast<void**>(&name), &length);
+        if (result && name && length > 1 && name[0]) {
+            return name;
+        }
+    }
+    return L"?";
+}
+
+/// Reads the executable product version into a buffer of at least 24 characters, using ? on failure.
+static void GetApplicationVersion(const BYTE* data, wchar_t* version) {
+    lstrcpyW(version, L"?");
+    VS_FIXEDFILEINFO* information = nullptr;
+    UINT informationSize = 0;
+    if (!data) {
+        return;
+    }
+    BOOL result = VerQueryValueW(data, L"\\", reinterpret_cast<void**>(&information), &informationSize);
+    if (result && information && informationSize >= sizeof(VS_FIXEDFILEINFO)) {
+        if (information->dwSignature == VS_FFI_SIGNATURE) {
+            wsprintfW(version, L"%u.%u.%u.%u",
+                HIWORD(information->dwProductVersionMS),
+                LOWORD(information->dwProductVersionMS),
+                HIWORD(information->dwProductVersionLS),
+                LOWORD(information->dwProductVersionLS));
+        }
+    }
+}
+
+/// Builds the localized product header from executable metadata and bundled-library versions.
+void BuildAboutProductText(wchar_t* product) {
+    BYTE* data = LoadApplicationVersionInfo();
+    wchar_t version[48];
+    GetApplicationVersion(data, version);
+    const wchar_t* name = GetApplicationName();
+    const wchar_t* description = TranslateText(GetApplicationString(data, L"FileDescription"));
+    const wchar_t* copyright = GetApplicationString(data, L"LegalCopyright");
+    wsprintfW(product, L"%s\r\n%s\r\n\r\n%s %s\r\n%s\r\n%s Win32 (x86)\r\n%s %s, %s, %s\r\n%s %s", name,
+        description, T(TXT_VERSION), version, copyright, T(TXT_PLATFORM), T(TXT_EMBEDDED_MEDIALIB),
+        bundledMediaInfoVersions[0], bundledMediaInfoVersions[1], bundledMediaInfoVersions[2],
+        T(TXT_EMBEDDED_CURL), bundledCurlVersions);
+    if (data) {
+        HeapFree(GetProcessHeap(), 0, data);
+    }
+}
+
+/// Borrows the application icon at the requested native dimensions.
+HICON LoadInformationFormIcon(HINSTANCE instance, int size) {
+    return static_cast<HICON>(LoadImageW(instance, MAKEINTRESOURCEW(IDI_MEDIAINFO), IMAGE_ICON, size,
+        size, LR_SHARED));
+}
+
+/// Applies the application's caption icons at the current window DPI.
+void ApplyInformationFormIcons(HWND window, HINSTANCE, int) {
+    UpdateWindowIcons(window, IDI_MEDIAINFO);
+}
+
+/// Applies application-specific Help icons and native themes.
+void ApplyHelpFormStyle(HWND window) {
+    ApplyInformationFormIcons(window, GetModuleHandleW(nullptr));
+}
+
+/// Updates the Help captions and text from the owning application's current preferences.
+void RefreshHelpForm(HWND window, HWND) {
+    wchar_t title[512];
+    wsprintfW(title, T(TXT_HELP_TITLE), GetApplicationName());
+    SetWindowTextW(window, title);
+    SetDlgItemTextW(window, IDOK, T(TXT_CLOSE));
+    SetDlgItemTextW(window, IDC_INFO_TEXT, LocalizedHelpText());
+}
+
+/// Attaches the application's Help text behavior and persisted placement.
+bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement) {
+    InstallInformationWordBreak(GetDlgItem(window, IDC_INFO_TEXT));
+    RefreshHelpForm(window, owner);
+    placement.SetSingleInstance(true);
+    placement.SetUseWindowsDefaultSize(false);
+    return placement.Attach(window, "HelpWindow");
+}
+
+/// Handles application-specific Help messages without changing the shared form's lifetime.
+INT_PTR HandleHelpFormMessage(HWND window, HWND, PersistWindowState&, UINT message, WPARAM, LPARAM) {
+    if (message == WM_CTLCOLORDLG && !AreVisualStylesActive()) {
+        return reinterpret_cast<INT_PTR>(GetSysColorBrush(COLOR_BTNFACE));
+    }
+    if (message == WM_NCDESTROY) {
+        ClearWindowIcons(window);
+        ResetInformationWordBreak();
+    }
+    return FALSE;
+}
+
+/// Synchronizes application commands after Help is shown or closed.
+void HelpFormVisibilityChanged(HWND, HWND owner) {
+    if (IsWindow(owner)) {
+        SendMessageW(owner, helpVisibilityChangedMessage, 0, 0);
+    }
+}
+
+/// Loads the Help template with the application's effective initial dialog font.
+DLGTEMPLATE* LoadHelpFormTemplate(HINSTANCE instance, HWND owner) {
+    return LoadSystemDialogTemplate(instance, IDD_HELP, owner);
 }

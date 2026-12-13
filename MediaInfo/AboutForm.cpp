@@ -21,13 +21,12 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.2
+ * Last modified for version 1.2.3.3
  */
 
 #include "AboutForm.h"
-#include "MainForm.h"
+#include APPLICATION_HEADER
 #include "Localization.h"
-#include "LibrarySupport.h"
 #include "SettingsStorage.h"
 #include "SelectionEdit.h"
 #include "SystemDialogTemplate.h"
@@ -35,7 +34,6 @@
 #include <commctrl.h>
 #include <shellapi.h>
 #include <windowsx.h>
-#include <winver.h>
 
 #ifndef BCM_GETIDEALSIZE
 #define BCM_GETIDEALSIZE 0x1601
@@ -222,73 +220,10 @@ static LRESULT CALLBACK AboutLicenseSubclassProc(HWND window, UINT message, WPAR
     return CallWindowProcW(original, window, message, wParam, lParam);
 }
 
-/// Returns a borrowed string from the declared version-resource translation tables, or ? if unavailable.
-static const wchar_t* GetApplicationString(const BYTE* data, const wchar_t* entry) {
-    WORD* translations = nullptr;
-    UINT translationBytes = 0;
-    if (!data) {
-        return L"?";
-    }
-    BOOL result = VerQueryValueW(data, L"\\VarFileInfo\\Translation",
-        reinterpret_cast<void**>(&translations), &translationBytes);
-    if (!result || !translations) {
-        return L"?";
-    }
-    for (UINT index = 0; index + 1 < translationBytes / sizeof(WORD); index += 2) {
-        wchar_t query[64];
-        wsprintfW(query, L"\\StringFileInfo\\%04X%04X\\%s", translations[index],
-            translations[index + 1], entry);
-        wchar_t* name = nullptr;
-        UINT length = 0;
-        result = VerQueryValueW(data, query, reinterpret_cast<void**>(&name), &length);
-        if (result && name && length > 1 && name[0]) {
-            return name;
-        }
-    }
-    return L"?";
-}
-
-/// Reads the executable product version into a buffer of at least 24 characters, using ? on failure.
-static void GetApplicationVersion(const BYTE* data, wchar_t* version) {
-    lstrcpyW(version, L"?");
-    VS_FIXEDFILEINFO* information = nullptr;
-    UINT informationSize = 0;
-    if (!data) {
-        return;
-    }
-    BOOL result = VerQueryValueW(data, L"\\", reinterpret_cast<void**>(&information), &informationSize);
-    if (result && information && informationSize >= sizeof(VS_FIXEDFILEINFO)) {
-        if (information->dwSignature == VS_FFI_SIGNATURE) {
-            wsprintfW(version, L"%u.%u.%u.%u",
-                HIWORD(information->dwProductVersionMS),
-                LOWORD(information->dwProductVersionMS),
-                HIWORD(information->dwProductVersionLS),
-                LOWORD(information->dwProductVersionLS));
-        }
-    }
-}
-
 /// Inserts the executable product name into the localized About title, preserving its language-specific
 /// order.
 static void BuildAboutTitle(wchar_t* title) {
     wsprintfW(title, T(TXT_ABOUT_TITLE), GetApplicationName());
-}
-
-/// Builds the localized product header from executable metadata and bundled-library versions.
-static void BuildAboutProductText(wchar_t* product) {
-    BYTE* data = LoadApplicationVersionInfo();
-    wchar_t version[48];
-    GetApplicationVersion(data, version);
-    const wchar_t* name = GetApplicationName();
-    const wchar_t* description = TranslateText(GetApplicationString(data, L"FileDescription"));
-    const wchar_t* copyright = GetApplicationString(data, L"LegalCopyright");
-    wsprintfW(product, L"%s\r\n%s\r\n\r\n%s %s\r\n%s\r\n%s Win32 (x86)\r\n%s %s, %s, %s\r\n%s %s", name,
-        description, T(TXT_VERSION), version, copyright, T(TXT_PLATFORM), T(TXT_EMBEDDED_MEDIALIB),
-        bundledMediaInfoVersions[0], bundledMediaInfoVersions[1], bundledMediaInfoVersions[2],
-        T(TXT_EMBEDDED_CURL), bundledCurlVersions);
-    if (data) {
-        HeapFree(GetProcessHeap(), 0, data);
-    }
 }
 
 /// Builds the product website URL in a MAX_PATH buffer using the lowercase executable product name.
@@ -601,12 +536,11 @@ bool AboutForm::ApplyStyle(bool updateFont) {
     }
     linkFont = nextLinkFont;
     int size = GetSystemDialogDpi(window) >= ABOUT_LARGE_ICON_DPI ? ABOUT_LARGE_ICON_SIZE : ABOUT_ICON_SIZE;
-    HICON icon = static_cast<HICON>(LoadImageW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(IDI_MEDIAINFO),
-        IMAGE_ICON, size, size, LR_SHARED));
+    HICON icon = LoadInformationFormIcon(GetModuleHandleW(nullptr), size);
     SendDlgItemMessageW(window, IDC_INFO_ICON, STM_SETICON, reinterpret_cast<WPARAM>(icon), 0);
     SetWindowPos(GetDlgItem(window, IDC_INFO_ICON), nullptr, 0, 0, size, size,
         SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
-    UpdateWindowIcons(window, IDI_MEDIAINFO);
+    ApplyInformationFormIcons(window, GetModuleHandleW(nullptr));
     Layout();
     RedrawWindow(window, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN);
     return true;
