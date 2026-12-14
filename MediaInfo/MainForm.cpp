@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.4
+ * Last modified for version 1.2.3.5
  */
 
 #include "Localization.h"
@@ -575,8 +575,13 @@ void MainForm::UpdateFindTarget() {
 /// Routes help, search and print shortcuts from native modal loops.
 LRESULT CALLBACK MainForm::ModalMessageFilter(int code, WPARAM wParam, LPARAM lParam) {
     if (code == MSGF_DIALOGBOX && modalMessageOwner && !modalMessageFiltering) {
+        MSG* message = reinterpret_cast<MSG*>(lParam);
+        if (message->hwnd == modalMessageOwner->window
+                || IsChild(modalMessageOwner->window, message->hwnd)) {
+            return CallNextHookEx(modalMessageHook, code, wParam, lParam);
+        }
         modalMessageFiltering = true;
-        bool handled = modalMessageOwner->Translate(reinterpret_cast<MSG*>(lParam));
+        bool handled = modalMessageOwner->Translate(message);
         modalMessageFiltering = false;
         if (handled) {
             return TRUE;

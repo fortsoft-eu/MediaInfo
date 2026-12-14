@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.3.5
  */
 
 #include "ModernFileDialog.h"
@@ -34,10 +34,18 @@
 
 /// Initializes an optional native Open or Save dialog through dynamically resolved COM functions.
 ModernFileDialog::ModernFileDialog(bool save)
-        : module(nullptr), dialog(nullptr), uninitialize(nullptr), freeMemory(nullptr), createItem(nullptr),
-        initialized(false), saving(save) {
-    createItem = reinterpret_cast<ItemFunction>(GetProcAddress(GetModuleHandleW(L"shell32.dll"),
-        "SHCreateItemFromParsingName"));
+        : module(nullptr),
+        dialog(nullptr),
+        uninitialize(nullptr),
+        freeMemory(nullptr),
+        createItem(nullptr),
+        initialized(false),
+        saving(save) {
+    HMODULE shell = GetModuleHandleW(L"shell32.dll");
+    if (!shell) {
+        return;
+    }
+    createItem = reinterpret_cast<ItemFunction>(GetProcAddress(shell, "SHCreateItemFromParsingName"));
     if (!createItem) {
         return;
     }
