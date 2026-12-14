@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.3
+ * Last modified for version 1.2.3.4
  */
 
 #include "MediaInfo.h"
@@ -3770,7 +3770,7 @@ bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement) 
     RefreshHelpForm(window, owner);
     placement.SetSingleInstance(true);
     placement.SetUseWindowsDefaultSize(false);
-    return placement.Attach(window, "HelpWindow");
+    return placement.Attach(window, "HelpForm");
 }
 
 /// Handles application-specific Help messages without changing the shared form's lifetime.

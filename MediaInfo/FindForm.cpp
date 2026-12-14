@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.3
+ * Last modified for version 1.2.3.4
  */
 
 #define NOMINMAX
@@ -722,7 +722,7 @@ bool FindForm::Initialize() {
     placement.SetFixHeight(true);
     placement.SetUseWindowsDefaultSize(false);
     placement.SetUseWindowsDefaultLocation(false);
-    if (!placement.Attach(window, "FindWindow")) {
+    if (!placement.Attach(window, "FindForm")) {
         return false;
     }
     Layout();

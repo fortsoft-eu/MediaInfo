@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.1
+ * Last modified for version 1.2.3.4
  */
 
 #include "Localization.h"
@@ -294,7 +294,7 @@ bool MainForm::Create() {
         }
         return false;
     }
-    if (!placement.Attach(window, "MainWindow")) {
+    if (!placement.Attach(window, "MainForm")) {
         return false;
     }
     return PostMessageW(window, initializeLibraryMessage, 0, 0) != 0;
