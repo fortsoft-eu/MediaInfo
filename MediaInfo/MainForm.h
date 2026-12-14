@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.3
+ * Last modified for version 1.2.3.4
  */
 
 #pragma once
@@ -234,8 +234,8 @@ private:
     /// Keeps modeless search input available while the modal About dialog is open.
     void ShowAbout();
 
-    /// Routes search and print shortcuts from native modal loops.
-    static LRESULT CALLBACK ModalFindFilter(int code, WPARAM wParam, LPARAM lParam);
+    /// Routes help, search and print shortcuts from native modal loops.
+    static LRESULT CALLBACK ModalMessageFilter(int code, WPARAM wParam, LPARAM lParam);
 
     /// Shows Copy for the clicked status pane and copies its complete Unicode text.
     void ShowStatusContextMenu(POINT point);
