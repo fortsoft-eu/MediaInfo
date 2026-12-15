@@ -212,8 +212,12 @@ static const UINT preferencesEnsureVisibleMessage = WM_APP + 26;
 static const UINT_PTR preferencesTimer = 1;
 static const wchar_t preferencesControlProperty[] = L"Preferences.OriginalProc";
 
-/// Preserves the native Help control procedure beneath application-specific Escape handling.
-static const wchar_t helpControlProperty[] = L"Help.OriginalProc";
+/// Preserves native information-form procedures and their application owner.
+static const wchar_t informationControlProperty[] = L"Information.OriginalProc";
+static const wchar_t informationOwnerProperty[] = L"Information.Owner";
+
+/// Identifies only the keyboard message currently redispatched by the native dialog manager.
+static const MSG* informationMessage;
 static const int preferencesLabelFields[][2] = {
     { IDC_DLL_LABEL, IDC_DLL_PATH },
     { IDC_CURL_LABEL, IDC_CURL_PATH },
@@ -3752,9 +3756,89 @@ HICON LoadInformationFormIcon(HINSTANCE instance, int size) {
         size, LR_SHARED));
 }
 
+/// Records a failure to attach application keyboard handling without changing shared form behavior.
+static void ReportInformationInputFailure() {
+    wchar_t error[160];
+    wsprintfW(error, L"MediaInfo: attaching information-form keyboard handling failed (error %lu).\n",
+        GetLastError());
+    OutputDebugStringW(error);
+}
+
+/// Routes information-form input through the existing main-form keyboard and native dialog handling.
+static LRESULT CALLBACK InformationControlProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
+    WNDPROC original = reinterpret_cast<WNDPROC>(GetPropW(window, informationControlProperty));
+    HWND owner = reinterpret_cast<HWND>(GetPropW(window, informationOwnerProperty));
+    if (message == WM_NCDESTROY) {
+        RemovePropW(window, informationControlProperty);
+        RemovePropW(window, informationOwnerProperty);
+        SetWindowLongPtrW(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(original));
+    }
+    if (message == WM_PARENTNOTIFY && LOWORD(wParam) == WM_CREATE) {
+        if (!InstallInformationControlHandlers(reinterpret_cast<HWND>(lParam), owner)) {
+            ReportInformationInputFailure();
+        }
+    }
+    if (message == WM_KEYDOWN || message == WM_CHAR || message == WM_SYSKEYDOWN || message == WM_SYSCHAR) {
+        if (!informationMessage
+                || informationMessage->hwnd != window
+                || informationMessage->message != message
+                || informationMessage->wParam != wParam
+                || informationMessage->lParam != lParam) {
+            MainForm* form = reinterpret_cast<MainForm*>(GetWindowLongPtrW(owner, GWLP_USERDATA));
+            if (form) {
+                MSG key = MSG{};
+                key.hwnd = window;
+                key.message = message;
+                key.wParam = wParam;
+                key.lParam = lParam;
+                const MSG* previous = informationMessage;
+                informationMessage = &key;
+                bool handled = form->Translate(&key);
+                informationMessage = previous;
+                if (handled) {
+                    return 0;
+                }
+            }
+        }
+    }
+    return CallWindowProcW(original, window, message, wParam, lParam);
+}
+
+/// Attaches application input handling to a native information dialog and all its existing children.
+bool InstallInformationControlHandlers(HWND window, HWND owner) {
+    if (!GetPropW(window, informationControlProperty)) {
+        WNDPROC original = reinterpret_cast<WNDPROC>(GetWindowLongPtrW(window, GWLP_WNDPROC));
+        if (!SetPropW(window, informationControlProperty, reinterpret_cast<HANDLE>(original))) {
+            return false;
+        }
+        if (!SetPropW(window, informationOwnerProperty, owner)) {
+            RemovePropW(window, informationControlProperty);
+            return false;
+        }
+        SetLastError(0);
+        if (!SetWindowLongPtrW(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(InformationControlProc))
+                && GetLastError()) {
+            RemovePropW(window, informationOwnerProperty);
+            RemovePropW(window, informationControlProperty);
+            return false;
+        }
+    }
+    for (HWND child = GetWindow(window, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT)) {
+        if (!InstallInformationControlHandlers(child, owner)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+
 /// Applies the application's caption icons at the current window DPI.
 void ApplyInformationFormIcons(HWND window, HINSTANCE, int) {
     UpdateWindowIcons(window, IDI_MEDIAINFO);
+    HWND owner = GetWindow(window, GW_OWNER);
+    if (owner && !InstallInformationControlHandlers(window, owner)) {
+        ReportInformationInputFailure();
+    }
 }
 
 /// Applies application-specific Help icons and native themes.
@@ -3771,43 +3855,9 @@ void RefreshHelpForm(HWND window, HWND) {
     SetDlgItemTextW(window, IDC_INFO_TEXT, LocalizedHelpText());
 }
 
-/// Closes Help with Escape even when another dialog owns the native modal message loop.
-static LRESULT CALLBACK HelpControlProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
-    WNDPROC original = reinterpret_cast<WNDPROC>(GetPropW(window, helpControlProperty));
-    if (message == WM_NCDESTROY) {
-        RemovePropW(window, helpControlProperty);
-        SetWindowLongPtrW(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(original));
-    }
-    if (message == WM_KEYDOWN && wParam == VK_ESCAPE) {
-        SendMessageW(GetParent(window), WM_COMMAND, IDCANCEL, 0);
-        return 0;
-    }
-    return CallWindowProcW(original, window, message, wParam, lParam);
-}
-
-/// Adds Escape handling to Help's focusable controls while preserving their existing native handlers.
-static bool InstallHelpControlHandlers(HWND window) {
-    for (HWND child = GetWindow(window, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT)) {
-        if (!(GetWindowLongW(child, GWL_STYLE) & WS_TABSTOP)) {
-            continue;
-        }
-        WNDPROC original = reinterpret_cast<WNDPROC>(GetWindowLongPtrW(child, GWLP_WNDPROC));
-        if (!SetPropW(child, helpControlProperty, reinterpret_cast<HANDLE>(original))) {
-            return false;
-        }
-        SetLastError(0);
-        if (!SetWindowLongPtrW(child, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(HelpControlProc))
-                && GetLastError()) {
-            RemovePropW(child, helpControlProperty);
-            return false;
-        }
-    }
-    return true;
-}
-
 /// Attaches the application's Help text behavior and persisted placement.
 bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement) {
-    if (!InstallHelpControlHandlers(window)) {
+    if (!InstallInformationControlHandlers(window, owner)) {
         return false;
     }
     InstallInformationWordBreak(GetDlgItem(window, IDC_INFO_TEXT));
@@ -3818,12 +3868,7 @@ bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement) 
 }
 
 /// Handles application-specific Help messages without changing the shared form's lifetime.
-INT_PTR HandleHelpFormMessage(HWND window, HWND, PersistWindowState&, UINT message, WPARAM wParam,
-        LPARAM) {
-    if (message == WM_KEYDOWN && wParam == VK_ESCAPE) {
-        SendMessageW(window, WM_COMMAND, IDCANCEL, 0);
-        return TRUE;
-    }
+INT_PTR HandleHelpFormMessage(HWND window, HWND, PersistWindowState&, UINT message, WPARAM, LPARAM) {
     if (message == WM_CTLCOLORDLG && !AreVisualStylesActive()) {
         return reinterpret_cast<INT_PTR>(GetSysColorBrush(COLOR_BTNFACE));
     }

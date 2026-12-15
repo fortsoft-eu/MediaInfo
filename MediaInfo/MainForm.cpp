@@ -1309,13 +1309,16 @@ void MainForm::ExportReport() {
 }
 
 /// Opens the system printer dialog for a snapshot of the focused information edit.
-void MainForm::PrintReport() {
+void MainForm::PrintReport(HWND source) {
     if (printDialogOpen || modernPrint) {
         ForegroundPrintDialog();
         return;
     }
     FileTab* active = CurrentFile();
-    HWND focused = GetActiveWindow();
+    HWND focused = source;
+    if (!focused) {
+        focused = GetActiveWindow();
+    }
     bool about = focused && focused == aboutForm.GetWindow();
     bool help = focused && focused == helpForm.GetWindow() || !about && !files && helpForm.GetWindow();
     HWND dialog = window;
@@ -1858,6 +1861,10 @@ LRESULT CALLBACK MainForm::WindowProc(HWND window, UINT message, WPARAM wParam, 
             owner->Layout();
             return 0;
         case findVisibilityChangedMessage:
+            if (owner->findForm.GetWindow()
+                    && !InstallInformationControlHandlers(owner->findForm.GetWindow(), window)) {
+                return FALSE;
+            }
             owner->UpdateStatus();
             return TRUE;
         case helpVisibilityChangedMessage:
@@ -2125,12 +2132,28 @@ void MainForm::Show() {
 
 /// Routes hovered-control wheel input and window keyboard shortcuts before normal native dispatch.
 bool MainForm::Translate(MSG* message) {
+    HWND activeWindow = message->hwnd;
+    while (activeWindow && GetWindowLongW(activeWindow, GWL_STYLE) & WS_CHILD) {
+        activeWindow = GetParent(activeWindow);
+    }
+    if (activeWindow == helpForm.GetWindow() || activeWindow == aboutForm.GetWindow()) {
+        searchWindow = activeWindow;
+    }
     UpdateFindTarget();
     if (message->message == WM_KEYDOWN && message->wParam == VK_F1) {
         SendMessageW(window, WM_HELP, 0, 0);
         return true;
     }
-    HWND activeWindow = GetActiveWindow();
+    if (message->message == WM_KEYDOWN && message->wParam == VK_ESCAPE) {
+        if (activeWindow == helpForm.GetWindow()) {
+            helpForm.Close();
+            return true;
+        }
+        if (activeWindow == aboutForm.GetWindow()) {
+            aboutForm.Close();
+            return true;
+        }
+    }
     if (message->message == WM_KEYDOWN
         && activeWindow
         && (activeWindow == window
@@ -2141,7 +2164,7 @@ bool MainForm::Translate(MSG* message) {
             return true;
         }
         if (message->wParam == L'P' && GetKeyState(VK_CONTROL) & 0x8000) {
-            PrintReport();
+            PrintReport(activeWindow);
             return true;
         }
         if (message->wParam == VK_F3) {

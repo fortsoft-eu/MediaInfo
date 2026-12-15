@@ -332,7 +332,7 @@ private:
     void ExportReport();
 
     /// Opens the system printer dialog for a snapshot of the focused information edit.
-    void PrintReport();
+    void PrintReport(HWND source = nullptr);
 
     /// Finds the open print dialog and requests foreground focus without creating another print job.
     void ForegroundPrintDialog();
@@ -422,6 +422,9 @@ public:
 
 /// Borrows the application icon at the requested native dimensions.
 HICON LoadInformationFormIcon(HINSTANCE instance, int size);
+
+/// Attaches application input handling to a native information dialog and all its existing children.
+bool InstallInformationControlHandlers(HWND window, HWND owner);
 
 /// Applies the application's caption icons at the current window DPI.
 void ApplyInformationFormIcons(HWND window, HINSTANCE instance, int iconIndex = 0);
