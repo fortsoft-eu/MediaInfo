@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.4
+ * Last modified for version 1.2.3.6
  */
 
 #include "MediaInfo.h"
@@ -211,6 +211,9 @@ static const DWORD headerByteLimit = 524288;
 static const UINT preferencesEnsureVisibleMessage = WM_APP + 26;
 static const UINT_PTR preferencesTimer = 1;
 static const wchar_t preferencesControlProperty[] = L"Preferences.OriginalProc";
+
+/// Preserves the native Help control procedure beneath application-specific Escape handling.
+static const wchar_t helpControlProperty[] = L"Help.OriginalProc";
 static const int preferencesLabelFields[][2] = {
     { IDC_DLL_LABEL, IDC_DLL_PATH },
     { IDC_CURL_LABEL, IDC_CURL_PATH },
@@ -3373,6 +3376,10 @@ static INT_PTR CALLBACK PreferencesProc(HWND window, UINT message, WPARAM wParam
     if (!data) {
         return FALSE;
     }
+    if (message == WM_HELP) {
+        SendMessageW(GetParent(window), WM_HELP, wParam, lParam);
+        return TRUE;
+    }
     if (message == WM_VSCROLL && !lParam && ScrollPreferences(*data, SB_VERT, LOWORD(wParam))) {
         return TRUE;
     }
@@ -3764,8 +3771,45 @@ void RefreshHelpForm(HWND window, HWND) {
     SetDlgItemTextW(window, IDC_INFO_TEXT, LocalizedHelpText());
 }
 
+/// Closes Help with Escape even when another dialog owns the native modal message loop.
+static LRESULT CALLBACK HelpControlProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
+    WNDPROC original = reinterpret_cast<WNDPROC>(GetPropW(window, helpControlProperty));
+    if (message == WM_NCDESTROY) {
+        RemovePropW(window, helpControlProperty);
+        SetWindowLongPtrW(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(original));
+    }
+    if (message == WM_KEYDOWN && wParam == VK_ESCAPE) {
+        SendMessageW(GetParent(window), WM_COMMAND, IDCANCEL, 0);
+        return 0;
+    }
+    return CallWindowProcW(original, window, message, wParam, lParam);
+}
+
+/// Adds Escape handling to Help's focusable controls while preserving their existing native handlers.
+static bool InstallHelpControlHandlers(HWND window) {
+    for (HWND child = GetWindow(window, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT)) {
+        if (!(GetWindowLongW(child, GWL_STYLE) & WS_TABSTOP)) {
+            continue;
+        }
+        WNDPROC original = reinterpret_cast<WNDPROC>(GetWindowLongPtrW(child, GWLP_WNDPROC));
+        if (!SetPropW(child, helpControlProperty, reinterpret_cast<HANDLE>(original))) {
+            return false;
+        }
+        SetLastError(0);
+        if (!SetWindowLongPtrW(child, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(HelpControlProc))
+                && GetLastError()) {
+            RemovePropW(child, helpControlProperty);
+            return false;
+        }
+    }
+    return true;
+}
+
 /// Attaches the application's Help text behavior and persisted placement.
 bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement) {
+    if (!InstallHelpControlHandlers(window)) {
+        return false;
+    }
     InstallInformationWordBreak(GetDlgItem(window, IDC_INFO_TEXT));
     RefreshHelpForm(window, owner);
     placement.SetSingleInstance(true);
@@ -3774,7 +3818,12 @@ bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement) 
 }
 
 /// Handles application-specific Help messages without changing the shared form's lifetime.
-INT_PTR HandleHelpFormMessage(HWND window, HWND, PersistWindowState&, UINT message, WPARAM, LPARAM) {
+INT_PTR HandleHelpFormMessage(HWND window, HWND, PersistWindowState&, UINT message, WPARAM wParam,
+        LPARAM) {
+    if (message == WM_KEYDOWN && wParam == VK_ESCAPE) {
+        SendMessageW(window, WM_COMMAND, IDCANCEL, 0);
+        return TRUE;
+    }
     if (message == WM_CTLCOLORDLG && !AreVisualStylesActive()) {
         return reinterpret_cast<INT_PTR>(GetSysColorBrush(COLOR_BTNFACE));
     }

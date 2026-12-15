@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.3
+ * Last modified for version 1.2.3.6
  */
 
 #define NOMINMAX
@@ -1062,13 +1062,24 @@ void PersistWindowState::UnregisterForm() {
 
 /// Reads Windows-selected bounds without displaying or activating the temporary native window.
 bool PersistWindowState::ReadWindowsDefaultBounds(int width, int height, RECT* bounds) {
-    HWND positionWindow = CreateWindowExW(WS_EX_NOACTIVATE, L"STATIC", L"", WS_OVERLAPPED, CW_USEDEFAULT,
+    HWND positionWindow = CreateWindowExW(0, L"STATIC", L"", WS_OVERLAPPED, CW_USEDEFAULT,
         CW_USEDEFAULT, width, height, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
     if (!positionWindow) {
         return false;
     }
-    bool success = GetWindowRect(positionWindow, bounds) != FALSE;
+    LONG_PTR style = GetWindowLongPtrW(positionWindow, GWL_EXSTYLE);
+    SetLastError(ERROR_SUCCESS);
+    LONG_PTR previous = SetWindowLongPtrW(positionWindow, GWL_EXSTYLE, style | WS_EX_NOACTIVATE);
+    DWORD failure = GetLastError();
+    bool success = previous || failure == ERROR_SUCCESS;
+    if (success) {
+        success = GetWindowRect(positionWindow, bounds) != FALSE;
+        failure = GetLastError();
+    }
     DestroyWindow(positionWindow);
+    if (!success) {
+        SetLastError(failure);
+    }
     return success;
 }
 

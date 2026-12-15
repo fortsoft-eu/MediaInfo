@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.5
+ * Last modified for version 1.2.3.6
  */
 
 #include "Localization.h"
@@ -98,10 +98,6 @@ static const UINT printCompleteMessage = WM_APP + 5;
 
 /// Command returned by the status pane context menu.
 static const UINT statusCopyCommand = 1;
-
-static HHOOK modalMessageHook;
-static MainForm* modalMessageOwner;
-static bool modalMessageFiltering;
 
 /// Reveals the matching form beneath search without changing keyboard focus or topmost settings.
 static void RevealFindTarget(HWND target, HWND search) {
@@ -230,11 +226,6 @@ MainForm::MainForm() : window(nullptr), tabs(nullptr), status(nullptr), printOwn
 
 /// Stops outstanding reports and releases tabs, fonts and other viewer-owned resources.
 MainForm::~MainForm() {
-    if (modalMessageHook) {
-        UnhookWindowsHookEx(modalMessageHook);
-        modalMessageHook = nullptr;
-        modalMessageOwner = nullptr;
-    }
     CloseModernPrint(modernPrint);
     modernPrint = nullptr;
     if (printThread) {
@@ -300,12 +291,6 @@ bool MainForm::Create() {
         return false;
     }
     if (!placement.Attach(window, "MainForm")) {
-        return false;
-    }
-    modalMessageOwner = this;
-    modalMessageHook = SetWindowsHookExW(WH_MSGFILTER, ModalMessageFilter, nullptr, GetCurrentThreadId());
-    if (!modalMessageHook) {
-        modalMessageOwner = nullptr;
         return false;
     }
     return PostMessageW(window, initializeLibraryMessage, 0, 0) != 0;
@@ -570,24 +555,6 @@ void MainForm::UpdateFindTarget() {
         }
     }
     findForm.SetTarget(target);
-}
-
-/// Routes help, search and print shortcuts from native modal loops.
-LRESULT CALLBACK MainForm::ModalMessageFilter(int code, WPARAM wParam, LPARAM lParam) {
-    if (code == MSGF_DIALOGBOX && modalMessageOwner && !modalMessageFiltering) {
-        MSG* message = reinterpret_cast<MSG*>(lParam);
-        if (message->hwnd == modalMessageOwner->window
-                || IsChild(modalMessageOwner->window, message->hwnd)) {
-            return CallNextHookEx(modalMessageHook, code, wParam, lParam);
-        }
-        modalMessageFiltering = true;
-        bool handled = modalMessageOwner->Translate(message);
-        modalMessageFiltering = false;
-        if (handled) {
-            return TRUE;
-        }
-    }
-    return CallNextHookEx(modalMessageHook, code, wParam, lParam);
 }
 
 /// Keeps modeless search input available while the modal About dialog is open.
@@ -1399,10 +1366,7 @@ void MainForm::PrintReport() {
     wchar_t error[512];
     printDialogOpen = true;
     UpdateStatus();
-    bool filtering = modalMessageFiltering;
-    modalMessageFiltering = false;
     PrintJob* job = ChooseReportPrinter(dialog, edit, title, printSettings, error, ARRAYSIZE(error));
-    modalMessageFiltering = filtering;
     printDialogOpen = false;
     printOwner = nullptr;
     printDialog = nullptr;
@@ -1870,6 +1834,9 @@ LRESULT CALLBACK MainForm::WindowProc(HWND window, UINT message, WPARAM wParam, 
                 return TRUE;
             }
             break;
+        case WM_HELP:
+            owner->helpForm.Show(window);
+            return TRUE;
         case WM_CREATE:
             return owner->Initialize() ? 0 : -1;
         case WM_ACTIVATE:
@@ -2160,7 +2127,7 @@ void MainForm::Show() {
 bool MainForm::Translate(MSG* message) {
     UpdateFindTarget();
     if (message->message == WM_KEYDOWN && message->wParam == VK_F1) {
-        helpForm.Show(window);
+        SendMessageW(window, WM_HELP, 0, 0);
         return true;
     }
     HWND activeWindow = GetActiveWindow();
