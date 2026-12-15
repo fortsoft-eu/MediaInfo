@@ -174,7 +174,16 @@ bool ModernFileDialog::PrepareFolder(const wchar_t* title, const wchar_t* folder
 
 /// Shows the prepared native file dialog with its owner and returns the dialog result.
 HRESULT ModernFileDialog::Show(HWND owner) {
-    return dialog ? dialog->Show(owner) : E_FAIL;
+    HRESULT result = E_FAIL;
+    if (dialog) {
+        result = dialog->Show(owner);
+    }
+    return result;
+}
+
+/// Copies the selected filesystem path into the caller-provided MAX_PATH buffer.
+HRESULT ModernFileDialog::CopyPath(wchar_t* path) {
+    return CopyPath(path, MAX_PATH);
 }
 
 /// Copies the selected filesystem path within the buffer capacity, including its terminating null.
