@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.3.6
  */
 
 #pragma once
@@ -69,8 +69,11 @@ public:
     /// Shows the prepared native file dialog with its owner and returns the dialog result.
     HRESULT Show(HWND owner);
 
-    /// Copies the selected filesystem path into the caller-provided buffer.
+    /// Copies the selected filesystem path into the caller-provided MAX_PATH buffer.
     HRESULT CopyPath(wchar_t* path);
+
+    /// Copies the selected filesystem path within the buffer capacity, including its terminating null.
+    HRESULT CopyPath(wchar_t* path, UINT capacity);
 
     /// Copies all selected filesystem paths into a process-heap, double-null-terminated buffer.
     HRESULT CopyPaths(wchar_t** paths);

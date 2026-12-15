@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.5
+ * Last modified for version 1.2.3.6
  */
 
 #include "ModernFileDialog.h"
@@ -177,8 +177,8 @@ HRESULT ModernFileDialog::Show(HWND owner) {
     return dialog ? dialog->Show(owner) : E_FAIL;
 }
 
-/// Copies the selected filesystem path into the caller-provided buffer.
-HRESULT ModernFileDialog::CopyPath(wchar_t* path) {
+/// Copies the selected filesystem path within the buffer capacity, including its terminating null.
+HRESULT ModernFileDialog::CopyPath(wchar_t* path, UINT capacity) {
     IShellItem* item = nullptr;
     HRESULT result = dialog->GetResult(&item);
     if (FAILED(result)) {
@@ -187,7 +187,7 @@ HRESULT ModernFileDialog::CopyPath(wchar_t* path) {
     wchar_t* text = nullptr;
     result = item->GetDisplayName(SIGDN_FILESYSPATH, &text);
     if (SUCCEEDED(result)) {
-        if (lstrlenW(text) >= MAX_PATH) {
+        if (static_cast<UINT>(lstrlenW(text)) >= capacity) {
             result = HRESULT_FROM_WIN32(ERROR_FILENAME_EXCED_RANGE);
         } else {
             lstrcpyW(path, text);
