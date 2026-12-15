@@ -407,6 +407,9 @@ public:
     /// Selects an existing file tab or creates a new tab and queues its MediaInfo report.
     bool AddFile(const wchar_t* filename);
 
+    /// Handles command keys without translating or redispatching ordinary text input.
+    bool HandleKeyDown(MSG* message);
+
     /// Routes hovered-control wheel input and window keyboard shortcuts before normal native dispatch.
     bool Translate(MSG* message);
 

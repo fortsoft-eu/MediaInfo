@@ -215,9 +215,6 @@ static const wchar_t preferencesControlProperty[] = L"Preferences.OriginalProc";
 /// Preserves native information-form procedures and their application owner.
 static const wchar_t informationControlProperty[] = L"Information.OriginalProc";
 static const wchar_t informationOwnerProperty[] = L"Information.Owner";
-
-/// Identifies only the keyboard message currently redispatched by the native dialog manager.
-static const MSG* informationMessage;
 static const int preferencesLabelFields[][2] = {
     { IDC_DLL_LABEL, IDC_DLL_PATH },
     { IDC_CURL_LABEL, IDC_CURL_PATH },
@@ -3764,7 +3761,57 @@ static void ReportInformationInputFailure() {
     OutputDebugStringW(error);
 }
 
-/// Routes information-form input through the existing main-form keyboard and native dialog handling.
+/// Applies native label and button mnemonics without translating or redispatching their key messages.
+static bool HandleInformationMnemonic(HWND window, WPARAM character) {
+    if (!(GetWindowLongW(window, GWL_STYLE) & WS_CHILD)) {
+        return false;
+    }
+    HWND dialog = GetParent(window);
+    while (GetWindowLongW(dialog, GWL_STYLE) & WS_CHILD) {
+        dialog = GetParent(dialog);
+    }
+    wchar_t key = static_cast<wchar_t>(character);
+    CharUpperBuffW(&key, 1);
+    for (HWND control = GetWindow(dialog, GW_CHILD); control; control = GetWindow(control, GW_HWNDNEXT)) {
+        LONG style = GetWindowLongW(control, GWL_STYLE);
+        if (!(style & WS_VISIBLE) || !IsWindowEnabled(control)) {
+            continue;
+        }
+        wchar_t type[32] = L"";
+        GetClassNameW(control, type, ARRAYSIZE(type));
+        bool button = !lstrcmpiW(type, L"BUTTON");
+        bool label = !lstrcmpiW(type, L"STATIC") && !(style & SS_NOPREFIX);
+        if (!button && !label) {
+            continue;
+        }
+        wchar_t caption[256] = L"";
+        GetWindowTextW(control, caption, ARRAYSIZE(caption));
+        for (int index = 0; caption[index]; ++index) {
+            if (caption[index] != L'&' || !caption[index + 1]) {
+                continue;
+            }
+            wchar_t candidate = caption[++index];
+            if (candidate == L'&') {
+                continue;
+            }
+            CharUpperBuffW(&candidate, 1);
+            if (candidate == key) {
+                HWND target = control;
+                if (label) {
+                    target = GetNextDlgTabItem(dialog, control, FALSE);
+                }
+                SendMessageW(dialog, WM_NEXTDLGCTL, reinterpret_cast<WPARAM>(target), TRUE);
+                if (button) {
+                    SendMessageW(control, BM_CLICK, 0, 0);
+                }
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+/// Forwards command keys while leaving native text input to the control exactly once.
 static LRESULT CALLBACK InformationControlProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
     WNDPROC original = reinterpret_cast<WNDPROC>(GetPropW(window, informationControlProperty));
     HWND owner = reinterpret_cast<HWND>(GetPropW(window, informationOwnerProperty));
@@ -3778,26 +3825,19 @@ static LRESULT CALLBACK InformationControlProc(HWND window, UINT message, WPARAM
             ReportInformationInputFailure();
         }
     }
-    if (message == WM_KEYDOWN || message == WM_CHAR || message == WM_SYSKEYDOWN || message == WM_SYSCHAR) {
-        if (!informationMessage
-                || informationMessage->hwnd != window
-                || informationMessage->message != message
-                || informationMessage->wParam != wParam
-                || informationMessage->lParam != lParam) {
-            MainForm* form = reinterpret_cast<MainForm*>(GetWindowLongPtrW(owner, GWLP_USERDATA));
-            if (form) {
-                MSG key = MSG{};
-                key.hwnd = window;
-                key.message = message;
-                key.wParam = wParam;
-                key.lParam = lParam;
-                const MSG* previous = informationMessage;
-                informationMessage = &key;
-                bool handled = form->Translate(&key);
-                informationMessage = previous;
-                if (handled) {
-                    return 0;
-                }
+    if (message == WM_SYSCHAR && HandleInformationMnemonic(window, wParam)) {
+        return 0;
+    }
+    if (message == WM_KEYDOWN) {
+        MainForm* form = reinterpret_cast<MainForm*>(GetWindowLongPtrW(owner, GWLP_USERDATA));
+        if (form) {
+            MSG key = MSG{};
+            key.hwnd = window;
+            key.message = message;
+            key.wParam = wParam;
+            key.lParam = lParam;
+            if (form->HandleKeyDown(&key)) {
+                return 0;
             }
         }
     }

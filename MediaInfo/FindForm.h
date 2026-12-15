@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.3
+ * Last modified for version 1.2.3.6
  */
 
 #pragma once
@@ -51,6 +51,7 @@ private:
     HWND lastTarget;
 
     HFONT uiFont;
+    WNDPROC inputProcedure;
     PersistWindowState placement;
     LONG minimumWidth;
     LONG fixedHeight;
@@ -63,12 +64,16 @@ private:
     int lastMatchStart;
     int lastMatchLength;
     bool ownsUiFont;
+    bool overwriteMode;
     bool matchCase;
     bool backward;
     bool wholeWords;
     bool startsWith;
     bool endsWith;
     bool regularExpression;
+
+    /// Applies host-controlled overwrite selection before forwarding each character to the native edit.
+    static LRESULT CALLBACK InputProc(HWND input, UINT message, WPARAM wParam, LPARAM lParam);
 
     /// Initializes the editable combo, native controls, icons and persisted form placement.
     bool Initialize();
@@ -109,6 +114,9 @@ private:
     /// Collects bounded Unicode multiline PCRE2 matches, including zero-length expressions.
     bool FindRegex(const wchar_t* report);
 
+    /// Uses the active Find dialog or the searched text's own form for search message boxes.
+    HWND GetMessageOwner() const;
+
     /// Selects the next or previous collected match, wrapping once at the ends of the report.
     void SelectMatch(bool reverse);
 
@@ -127,8 +135,8 @@ private:
     /// Supplies the measured minimum width while PersistWindowState fixes the form's height.
     INT_PTR HandleMinMax(LPARAM lParam) const;
 
-    /// Preserves the reference form's Insert overwrite mode through native edit selection.
-    void PrepareOverwrite(MSG* message) const;
+    /// Replaces the next character only when the host application explicitly enabled overwrite mode.
+    void PrepareOverwrite(HWND input, wchar_t character) const;
 
     /// Dispatches native modeless form messages without changing the shared selection component.
     static INT_PTR CALLBACK DialogProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam);
@@ -160,6 +168,13 @@ public:
 
     /// Refreshes all captions and their geometry after a committed interface-language change.
     void RefreshLanguage();
+
+    /// Applies the host application's current insert/overwrite mode; the default is insertion.
+    /// Insert itself does not change this mode.
+    void SetOverwriteMode(bool enabled);
+
+    /// Handles search and navigation keys without translating character-producing keys again.
+    bool HandleKeyDown(MSG* message);
 
     /// Routes search shortcuts and native dialog navigation only for this form and its children.
     bool Translate(MSG* message);

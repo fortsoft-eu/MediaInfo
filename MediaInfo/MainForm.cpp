@@ -2130,8 +2130,11 @@ void MainForm::Show() {
     }
 }
 
-/// Routes hovered-control wheel input and window keyboard shortcuts before normal native dispatch.
-bool MainForm::Translate(MSG* message) {
+/// Handles command keys without translating or redispatching ordinary text input.
+bool MainForm::HandleKeyDown(MSG* message) {
+    if (message->message != WM_KEYDOWN) {
+        return false;
+    }
     HWND activeWindow = message->hwnd;
     while (activeWindow && GetWindowLongW(activeWindow, GWL_STYLE) & WS_CHILD) {
         activeWindow = GetParent(activeWindow);
@@ -2140,11 +2143,11 @@ bool MainForm::Translate(MSG* message) {
         searchWindow = activeWindow;
     }
     UpdateFindTarget();
-    if (message->message == WM_KEYDOWN && message->wParam == VK_F1) {
+    if (message->wParam == VK_F1) {
         SendMessageW(window, WM_HELP, 0, 0);
         return true;
     }
-    if (message->message == WM_KEYDOWN && message->wParam == VK_ESCAPE) {
+    if (message->wParam == VK_ESCAPE) {
         if (activeWindow == helpForm.GetWindow()) {
             helpForm.Close();
             return true;
@@ -2154,8 +2157,7 @@ bool MainForm::Translate(MSG* message) {
             return true;
         }
     }
-    if (message->message == WM_KEYDOWN
-        && activeWindow
+    if (activeWindow
         && (activeWindow == window
             || activeWindow == helpForm.GetWindow()
             || activeWindow == aboutForm.GetWindow())) {
@@ -2172,6 +2174,26 @@ bool MainForm::Translate(MSG* message) {
             return true;
         }
     }
+    if (activeWindow == helpForm.GetWindow()) {
+        if (message->wParam == VK_TAB) {
+            SendMessageW(activeWindow, WM_NEXTDLGCTL, (GetKeyState(VK_SHIFT) & 0x8000) != 0, FALSE);
+            return true;
+        }
+        if (message->wParam == VK_RETURN
+                && (message->hwnd == activeWindow || message->hwnd == GetDlgItem(activeWindow, IDOK))) {
+            SendMessageW(activeWindow, WM_COMMAND, IDOK, 0);
+            return true;
+        }
+    }
+    return findForm.HandleKeyDown(message);
+}
+
+/// Routes hovered-control wheel input and window keyboard shortcuts before normal native dispatch.
+bool MainForm::Translate(MSG* message) {
+    if (HandleKeyDown(message)) {
+        return true;
+    }
+    UpdateFindTarget();
     if (message->message == WM_KEYDOWN
             && GetActiveWindow() == window
             && (message->wParam == L'C' || message->wParam == L'A')
