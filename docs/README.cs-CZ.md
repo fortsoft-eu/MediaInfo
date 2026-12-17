@@ -36,7 +36,7 @@ souboru. Archiv obsahuje `MediaInfo.exe` a souhrnný `license.txt` přímo v ko�
 
 Prohlížeč Win32 je navržen pro API Windows NT 4.0.
 
-Spustitelný soubor obsahuje tři knihovny MediaInfo pro x86: 26.10 pro současná Windows, 21.03 z balíčku pro
+Spustitelný soubor obsahuje tři knihovny MediaInfo pro x86: 26.12 pro současná Windows, 21.03 z balíčku pro
 Windows XP a 0.7.60 z balíčku pro Windows 95–2000. Samotná architektura knihovny neurčuje její kompatibilitu s
 operačním systémem. Prohlížeč zkouší přibalené knihovny od nejnovější po nejstarší a skončí po prvním úspěšném
 načtení a zjištění verze.
@@ -152,7 +152,7 @@ V těchto instalačních umístěních se kontrolují MediaInfo, MediaArea\Media
 MediaArea.net\MediaInfo, Programs\MediaInfo a Programs\MediaArea\MediaInfo. Nečitelná umístění a
 nekompatibilní DLL se přeskakují. Disk se neprohledává rekurzivně.
 
-Pokud se nenajde kompatibilní externí DLL, prohlížeč zkusí vložené verze v pořadí 26.10, 21.03, 0.7.60.
+Pokud se nenajde kompatibilní externí DLL, prohlížeč zkusí vložené verze v pořadí 26.12, 21.03, 0.7.60.
 Rozbaluje a zkouší vždy jednu verzi. Po úspěšném načtení se starší verze již nerozbalují ani netestují. Stačí
 distribuovat samotné MediaInfo.exe; kompatibilní externí DLL má vždy přednost a může být aktualizována
 nezávisle.
@@ -233,18 +233,14 @@ Tento produkt používá knihovnu MediaInfo, Copyright (c) 2002-2026 MediaArea.n
 
 | Zdroj | Architektura | Verze nahlášená komponentou | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Cesty v tabulce jsou relativní k adresáři projektu MediaInfo.
-
-Současná knihovna hlásí vývojovou verzi; z jejího řetězce verze nelze zjistit přesný commit zdrojového kódu.
-Doprovodné oznámení používá původní text autorských práv a oprávnění z 8.11.0, jehož licenční podmínky platí
-také ve vývojové řadě.
 
 ### Začleněné komponenty
 
@@ -252,17 +248,17 @@ také ve vývojové řadě.
 | --- | --- | --- |
 | MediaInfoLib | Skutečné verze a požadované exporty Unicode; nezměněné dodané binární soubory | Původní autorská práva, podmínky dalšího šíření a vyloučení odpovědnosti pro danou verzi |
 | ZenLib | Statické projektové odkazy a vložené RTTI ZenLib ve všech třech DLL; přesné přilinkované revize nebyly dodány | Oznámení ZenLib ve stylu zlib |
-| zlib | Vložené řetězce verzí inflate/deflate: 1.3.2 v MediaInfo 26.10, 1.2.11 v 21.03, 1.2.7 v 0.7.60; curl navíc hlásí 1.3.1 a 1.2.8 | Původní oznámení zlib pro všech pět verzí |
+| zlib | Vložené řetězce verzí inflate/deflate: 1.4 v MediaInfo 26.12, 1.2.11 v 21.03, 1.2.7 v 0.7.60; curl navíc hlásí 1.4 a 1.2.8 | Původní oznámení zlib pro všechny čtyři verze |
 | TinyXML-2 | Odpovídající cíle sestavení novějších verzí a binární RTTI; součást starého projektu, ale samostatně neidentifikováno ve staré binárce zbavené symbolů | Zachováno původní oznámení Lee Thomason ve stylu zlib |
 | Brian Gladman AES | Součást obou novějších původních cílů knihovny, s odpovídajícími permisivními oznámeními ve zdrojích | Oznámení o dalším šíření z 1998–2013 a vyloučení odpovědnosti |
 | Brian Gladman SHA-1/SHA-2 | Oba novější cíle; tabulky konstant SHA-256 a SHA-512 přítomné v obou novějších binárních souborech | Oznámení o dalším šíření z 1998–2010 a vyloučení odpovědnosti |
 | Brian Gladman HMAC | Oba novější cíle a jejich kód čtečky curl/S3 | Původní oznámení se třemi podmínkami včetně odstavce o alternativní licenci |
 | MD5 | Novější cíle sestavení; implementace Colin Plumb výslovně uvádí public domain | Uvedení autora zachováno |
 | Base64 | Hlavička Markus Ewald ve všech třech odpovídajících zdrojových stromech, s uvedením Bob Withers | Původní autorství zachováno; upřesnění níže |
-| fmt | Cíl 26.10 a RTTI fmt v11 format_error v binárním souboru | Původní oznámení MIT včetně volitelné výjimky |
-| tfsxml | Cíl sestavení 26.10 | Původní oznámení MIT společnosti MediaArea |
+| fmt | Cíl 26.12 a RTTI fmt v11 format_error v binárním souboru | Původní oznámení MIT včetně volitelné výjimky |
+| tfsxml | Cíl sestavení 26.12 | Původní oznámení MIT společnosti MediaArea |
 | Rozhraní Android JNI | JNI_OnLoad skutečně exportují obě novější DLL; vložená hlavička JNI pochází z AOSP | Autorská práva AOSP a úplná licence Apache 2.0 |
-| libcurl | Dodané binární soubory x86; skutečné exporty verzí; dynamicky používáno novějšími MediaInfo | Původní oznámení curl pro 8.11.0 a 7.47.1 |
+| libcurl | Dodané binární soubory x86; skutečné exporty verzí; dynamicky používáno novějšími MediaInfo | Původní oznámení curl pro 8.23.0 a 7.47.1 |
 | Oficiální překlady reportů | Všech 38 nezměněných zdrojových CSV z jazykového adresáře MediaInfo v26.10; vkládá se 37 neanglických tabulek, angličtina používá výchozí nastavení DLL | Stejné projektové oznámení BSD-2-Clause zachováno v souhrnném licenčním souboru |
 | Ikona MediaInfo | Nezměněná oficiální vícesnímková ikona, zdrojová revize f057dd3649bc8692a83863b67770e22c9b9dd81a | Původní oznámení BSD-2-Clause a uvedení zdroje |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -273,7 +269,7 @@ zaznamenána, se přesná verze netvrdí.
 
 ### Volitelné komponenty a systémové knihovny
 
-- Projekty knihoven Windows zapínají načítání libcurl za běhu pro MediaInfo 26.10 a 21.03. MediaInfo 0.7.60
+- Projekty knihoven Windows zapínají načítání libcurl za běhu pro MediaInfo 26.12 a 21.03. MediaInfo 0.7.60
   bylo sestaveno s MEDIAINFO_LIBCURL_NO; jeho binárka obsahuje také hlášku o vypnuté podpoře. Pro tuto
   přibalenou verzi prohlížeč curl nikdy nehledá, nerozbaluje ani nenačítá.
 - libmms je ve všech třech dodaných DLL pro Windows vypnuto, což potvrzují vložené hlášky o vypnuté podpoře.
@@ -284,9 +280,9 @@ zaznamenána, se přesná verze netvrdí.
 - Žádný plugin FFmpeg se nedistribuuje.
 - MediaInfo DLL přímo importují pouze KERNEL32.dll. To neznamená, že neobsahují staticky přilinkované běhové
   knihovny a pomocný kód.
-- Aktuální curl přímo importuje WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll a KERNEL32.dll. XP curl
-  přímo importuje WS2_32.dll, WLDAP32.dll, ADVAPI32.dll a KERNEL32.dll. Toto jsou komponenty Windows. Jejich
-  dostupnost je kontrolována zavaděčem Windows.
+- Aktuální curl přímo importuje Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll a
+  KERNEL32.dll. XP curl přímo importuje WS2_32.dll, WLDAP32.dll, ADVAPI32.dll a KERNEL32.dll. Toto jsou
+  komponenty Windows. Jejich dostupnost je kontrolována zavaděčem Windows.
 - Curl hlásí Windows Schannel/WinSSL, nikoli sestavení s OpenSSL. Další hlášená kompresní závislost je
   staticky začleněná zlib. V tabulce přímých importů není další externí DLL mimo součásti Windows.
 - Prohlížeč sám nemá závislost na běhových knihovnách C/C++. Dodané DLL třetích stran obsahují vlastní
@@ -321,18 +317,18 @@ za úplný, nezávisle certifikovaný SBOM.
 
 - [Podmínky dalšího šíření MediaInfo](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [Cíl knihovny MediaInfo 26.10](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [Cíl knihovny MediaInfo 26.12](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [Cíl knihovny MediaInfo 21.03](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [Cíl knihovny MediaInfo 0.7.60](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Načítání curl za běhu](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Načítání curl za běhu](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Přibalené pomocné zdroje a jejich licenční oznámení](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Přibalené pomocné zdroje a jejich licenční oznámení](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [Licenční oznámení ZenLib](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [Licenční oznámení ve zdroji zlib](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [Licenční oznámení curl 8.11.0](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [Licenční oznámení curl 8.23.0](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [Licenční oznámení curl 7.47.1](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Licence Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [Popis Base64 od MediaArea](https://github.com/MediaArea/MediaConch/blob/master/README.md)

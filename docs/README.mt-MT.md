@@ -37,7 +37,7 @@ direttament fl-għerq tiegħu.
 
 It-telespettatur Win32 huwa ddisinjat biex juża Windows NT 4.0 APIs.
 
-L-eżekutibbli jinkludi tliet libreriji x86 MediaInfo: 26.10 għal Windows attwali, 21.03 mill-pakkett Windows
+L-eżekutibbli jinkludi tliet libreriji x86 MediaInfo: 26.12 għal Windows attwali, 21.03 mill-pakkett Windows
 XP u 0.7.60 mill-pakkett Windows 95–2000. L-arkitettura ta' librerija waħedha ma tiddeterminax
 il-kompatibilità tas-sistema operattiva tagħha. It-telespettatur jipprova l-libreriji miġbura mill-aktar ġodda
 għall-eqdem u jieqaf wara l-ewwel mistoqsija ta' tagħbija u verżjoni b'suċċess.
@@ -167,7 +167,7 @@ MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Posti
 inkompatibbli jinqabżu. Ma tiskennjax id-diska b'mod rikorsiv.
 
 Jekk ma jinstab l-ebda DLL estern kompatibbli, it-telespettatur jipprova l-verżjonijiet inkorporati f'din
-l-ordni: 26.10, 21.03, 0.7.60. Huwa estratti u jittestja verżjoni waħda kull darba. Ladarba verżjoni titgħabba
+l-ordni: 26.12, 21.03, 0.7.60. Huwa estratti u jittestja verżjoni waħda kull darba. Ladarba verżjoni titgħabba
 b'suċċess, verżjonijiet eqdem la jiġu estratti u lanqas ittestjati. Tqassam MediaInfo.exe waħdu huwa
 biżżejjed; DLL estern kompatibbli dejjem jieħu prijorità u jista' jiġi aġġornat b'mod indipendenti.
 
@@ -251,18 +251,14 @@ Dan il-prodott juża l-librerija MediaInfo, Copyright (c) 2002-2026 MediaArea.ne
 
 | Riżorsa | Arkitettura | Verżjoni rrappurtata mill-komponent | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Il-mogħdijiet fit-tabella huma relattivi għad-direttorju tal-proġett MediaInfo.
-
-Il-librerija attwali tirrapporta verżjoni ta' żvilupp; is-sors eżatt tiegħu commit ma jistax jiġi rkuprat minn
-dik is-sekwenza tal-verżjoni. L-avviż ta' akkumpanjament tiegħu juża t-test tal-awtur u permess upstream
-8.11.0, li t-termini tal-liċenzja tiegħu huma preżenti wkoll fis-serje ta' żvilupp.
 
 ### Komponenti inkorporati
 
@@ -270,17 +266,17 @@ dik is-sekwenza tal-verżjoni. L-avviż ta' akkumpanjament tiegħu juża t-test 
 | --- | --- | --- |
 | MediaInfoLib | Verżjonijiet attwali u esportazzjonijiet Unicode meħtieġa; binarji fornuti mhux mibdula | Copyright oriġinali speċifiċi għall-verżjoni, kundizzjonijiet ta’ distribuzzjoni mill-ġdid u ċaħda ta’ responsabbiltà |
 | ZenLib | Referenzi tal-proġetti statiċi u ZenLib RTTI inkorporati fit-tliet DLLs; reviżjonijiet konnessi eżatti mhux fornuti | Avviż zlib-style ZenLib |
-| zlib | Kordi tal-verżjoni inflate/deflate inkorporati: 1.3.2 f'MediaInfo 26.10, 1.2.11 f'21.03, 1.2.7 f'0.7.60; curl tirrapporta wkoll 1.3.1 u 1.2.8 | Avviżi zlib oriġinali għall-ħames verżjonijiet kollha |
+| zlib | Kordi tal-verżjoni inflate/deflate inkorporati: 1.4 f'MediaInfo 26.12, 1.2.11 f'21.03, 1.2.7 f'0.7.60; curl tirrapporta wkoll 1.4 u 1.2.8 | Avviżi zlib oriġinali għall-erba’ verżjonijiet kollha |
 | TinyXML-2 | Tqabbil ta' miri tas-sors moderni u RTTI binarju; inklużi fil-proġett tal-legat, iżda mhux identifikati b'mod indipendenti fil-binarju tal-legat imqaxxar | Avviż oriġinali stil Lee Thomason zlib miżmuma |
 | Brian Gladman AES | Inkluż fiż-żewġ miri moderni tal-librerija upstream, b'avviżi tas-sors permissivi li jaqblu | 1998–2013 avviż ta' ridistribuzzjoni u ċaħda |
 | Brian Gladman SHA-1/SHA-2 | Iż-żewġ miri moderni; SHA-256 u SHA-512 tabelli kostanti preżenti fiż-żewġ binarji moderni | 1998–2010 avviż ta' ridistribuzzjoni u ċaħda |
 | Brian Gladman HMAC | Kemm il-miri moderni kif ukoll il-kodiċi tal-qarrej curl/S3 tagħhom | Avviż oriġinali bi tliet kundizzjonijiet, inkluż il-paragrafu tal-liċenzja alternattiva tiegħu |
 | MD5 | Miri tas-sors moderni; Colin Plumb implimentazzjoni tiddikjara espliċitament dominju pubbliku | Attribuzzjoni miżmuma |
 | Base64 | Markus Ewald header fit-tliet siġar tas-sors korrispondenti, li jikkredita Bob Withers | L-attribuzzjoni tal-awtur oriġinali miżmuma; kwalifika hawn taħt |
-| fmt | 26.10 mira u fmt v11 format_error RTTI fil-binarju | Avviż oriġinali MIT, inkluża eċċezzjoni fakultattiva |
-| tfsxml | 26.10 mira tas-sors | Avviż oriġinali MediaArea MIT |
+| fmt | 26.12 mira u fmt v11 format_error RTTI fil-binarju | Avviż oriġinali MIT, inkluża eċċezzjoni fakultattiva |
+| tfsxml | 26.12 mira tas-sors | Avviż oriġinali MediaArea MIT |
 | Android JNI interface | JNI_OnLoad huwa attwalment esportat kemm minn DLLs moderni; l-header JNI inkluż huwa minn AOSP | AOSP awtur u Liċenzja Apache kompluta 2.0 |
-| libcurl | Forniti x86 binarji; esportazzjonijiet tal-verżjoni attwali; użat dinamikament minn MediaInfo modern | Avviżi curl oriġinali għal 8.11.0 u 7.47.1 |
+| libcurl | Forniti x86 binarji; esportazzjonijiet tal-verżjoni attwali; użat dinamikament minn MediaInfo modern | Avviżi curl oriġinali għal 8.23.0 u 7.47.1 |
 | Traduzzjonijiet uffiċjali tar-rapporti | Is-sorsi kollha 38 mhux modifikati CSV mid-direttorju tal-lingwa MediaInfo v26.10; 37 tabelli mhux bl-Ingliż huma inkorporati, filwaqt li l-Ingliż juża DLL defaults | L-istess avviż tal-proġett BSD-2-Clause miżmum fl-avviż magħqud |
 | ikona MediaInfo | Ikona uffiċjali b'ħafna immaġini mhux modifikata, reviżjoni tas-sors f057dd3649bc8692a83863b67770e22c9b9dd81a | Avviż oriġinali BSD-2-Clause u attribuzzjoni |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -291,7 +287,7 @@ eżatta għal dipendenzi li r-reviżjoni tagħhom mhix irreġistrata f'dawk il-b
 
 ### Komponenti fakultattivi u libreriji tas-sistema
 
-- Il-proġetti tal-librerija Windows jippermettu libcurl runtime-loaded għal MediaInfo 26.10 u 21.03. MediaInfo
+- Il-proġetti tal-librerija Windows jippermettu libcurl runtime-loaded għal MediaInfo 26.12 u 21.03. MediaInfo
   0.7.60 inbniet b'MEDIAINFO_LIBCURL_NO; binarju tagħha fih ukoll id-dijanjostika ta' appoġġ għal persuni
   b'diżabilità. It-telespettatur qatt ma jiskopri, estratti jew jgħabbi curl għal dik il-verżjoni miġbura.
 - libmms hija diżattivata fit-tliet Windows DLLs fornuti, kif ikkonfermat mill-messaġġi inkorporati tagħhom
@@ -303,9 +299,9 @@ eżatta għal dipendenzi li r-reviżjoni tagħhom mhix irreġistrata f'dawk il-b
 - L-ebda plugin FFmpeg ma huwa mqassam mill-ġdid.
 - Il-MediaInfo DLLs jimporta direttament biss KERNEL32.dll. Dan ma jfissirx li l-runtime u l-kodiċi helper
   konnessi statikament tagħhom huma assenti.
-- curl kurrenti jimporta direttament WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll u KERNEL32.dll. XP curl
-  jimporta direttament WS2_32.dll, WLDAP32.dll, ADVAPI32.dll u KERNEL32.dll. Dawn huma Windows komponenti.
-  Id-disponibbiltà tagħhom hija ċċekkjata mill-loader Windows.
+- curl kurrenti jimporta direttament Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll,
+  CRYPT32.dll u KERNEL32.dll. XP curl jimporta direttament WS2_32.dll, WLDAP32.dll, ADVAPI32.dll u
+  KERNEL32.dll. Dawn huma Windows komponenti. Id-disponibbiltà tagħhom hija ċċekkjata mill-loader Windows.
 - Curl jirrapporta Windows Schannel/WinSSL, mhux OpenSSL build. Id-dipendenza addizzjonali tal-kompressjoni
   rrappurtata tagħha hija inkluża b'mod statiku zlib. L-ebda esterna addizzjonali mhux Windows DLL ma tidher
   fit-tabella ta' importazzjoni diretta tagħha.
@@ -343,18 +339,18 @@ l-inventarju jiġi ttrattat bħala SBOM komplut u ċċertifikat b'mod indipenden
 
 - [MediaInfo termini ta' ridistribuzzjoni](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 mira tal-librerija](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 mira tal-librerija](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 mira tal-librerija](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 mira tal-librerija](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Runtime curl loader](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Runtime curl loader](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Sorsi helper miġbura u l-avviżi tagħhom](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Sorsi helper miġbura u l-avviżi tagħhom](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib avviż](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib avviżi tas-sors](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 avviż](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 avviż](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 avviż](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Liċenzja Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 deskrizzjoni](https://github.com/MediaArea/MediaConch/blob/master/README.md)

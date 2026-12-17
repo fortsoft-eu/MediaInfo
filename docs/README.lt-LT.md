@@ -37,7 +37,7 @@ failo versiją. Archyve yra `MediaInfo.exe` ir kombinuotasis `license.txt` tiesi
 
 Win32 peržiūros priemonė skirta naudoti Windows NT 4.0 APIs.
 
-Vykdomajame faile yra trys x86 MediaInfo bibliotekos: 26.10 dabartinei Windows, 21.03 iš Windows XP paketo ir
+Vykdomajame faile yra trys x86 MediaInfo bibliotekos: 26.12 dabartinei Windows, 21.03 iš Windows XP paketo ir
 0.7.60 iš Windows 95–2000 paketo. Vien tik bibliotekos architektūra nenulemia jos suderinamumo su operacine
 sistema. Žiūrovas bando sugrupuotas bibliotekas nuo naujausios iki seniausios ir sustoja po pirmosios
 sėkmingos įkėlimo ir versijos užklausos.
@@ -161,7 +161,7 @@ Pagal šias diegimo šaknis aptikimas tikrina MediaInfo, MediaArea\MediaInfo, Me
 MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Neįskaitomos vietos ir nesuderinami
 DLLs praleidžiami. Jis rekursyviai nenuskaito disko.
 
-Jei nerandama suderinamo išorinio DLL, žiūryklė bando įterptąsias versijas tokia tvarka: 26.10, 21.03, 0.7.60.
+Jei nerandama suderinamo išorinio DLL, žiūryklė bando įterptąsias versijas tokia tvarka: 26.12, 21.03, 0.7.60.
 Jis vienu metu ištraukia ir išbando vieną versiją. Kai versija sėkmingai įkeliama, senesnės versijos nėra nei
 išgaunamos, nei išbandomos. Užtenka vien platinti MediaInfo.exe; suderinamas išorinis DLL visada turi
 pirmenybę ir gali būti atnaujintas atskirai.
@@ -244,18 +244,14 @@ piktogramą ir oficialias vertimo lenteles.
 
 | Išteklius | Architektūra | Komponento pranešta versija | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Lentelėje pateikti keliai yra santykiniai MediaInfo projekto katalogo atžvilgiu.
-
-Dabartinė biblioteka praneša apie kūrimo versiją; tikslaus šaltinio commit negalima atkurti iš tos versijos
-eilutės. Prie jo pridedamame pranešime naudojamas 8.11.0 autorių teisių ir leidimo tekstas, kurio licencijos
-sąlygos taip pat pateikiamos kūrimo serijoje.
 
 ### Įtraukti komponentai
 
@@ -263,17 +259,17 @@ sąlygos taip pat pateikiamos kūrimo serijoje.
 | --- | --- | --- |
 | MediaInfoLib | Faktinės versijos ir būtini Unicode eksportai; nepakeistas pateiktas dvejetainis failas | Konkrečiai versijai būdingos originalios autorių teisės, platinimo sąlygos ir atsakomybės atsisakymas |
 | ZenLib | Statinės projekto nuorodos ir įterptos ZenLib RTTI visose trijose DLLs; tikslios susietos versijos nepateiktos | zlib stiliaus ZenLib pranešimas |
-| zlib | Įterptosios inflate/deflate versijos eilutės: 1.3.2 MediaInfo 26.10, 1.2.11 21.03, 1.2.7 0.7.60; curl papildomai praneša 1.3.1 ir 1.2.8 | Originalūs zlib pranešimai visoms penkioms versijoms |
+| zlib | Įterptosios inflate/deflate versijos eilutės: 1.4 MediaInfo 26.12, 1.2.11 21.03, 1.2.7 0.7.60; curl papildomai praneša 1.4 ir 1.2.8 | Originalūs zlib pranešimai visoms keturioms versijoms |
 | TinyXML-2 | Atitinka šiuolaikinius šaltinio tikslus ir dvejetainį RTTI; įtrauktas į palikimo projektą, bet nėra atskirai identifikuotas pašalintoje palikimo dvejetainėje programoje | Išsaugotas originalus Lee Thomason zlib stiliaus pranešimas |
 | Brian Gladman AES | Įtraukta į abu modernius ankstesnius bibliotekos tikslus su atitinkamais leistinųjų šaltinių pranešimais | 1998–2013 perskirstymo pranešimas ir atsakomybės atsisakymas |
 | Brian Gladman SHA-1/SHA-2 | Abu modernūs taikiniai; SHA-256 ir SHA-512 pastovios lentelės yra abiejuose šiuolaikiniuose dvejetainiuose failuose | 1998–2010 perskirstymo pranešimas ir atsakomybės atsisakymas |
 | Brian Gladman HMAC | Tiek šiuolaikiniai taikiniai, tiek jų curl/S3 skaitytuvo kodas | Originalus trijų sąlygų pranešimas, įskaitant jo alternatyvios licencijos pastraipą |
 | MD5 | Šiuolaikiniai šaltinio taikiniai; Colin Plumb įgyvendinimas aiškiai nurodo viešąjį domeną | Priskyrimas išsaugotas |
 | Base64 | Markus Ewald antraštė visuose trijuose atitinkamuose šaltinio medžiuose, pridedant Bob Withers | Išsaugotas originalus autorystės priskyrimas; kvalifikacija žemiau |
-| fmt | 26.10 tikslas ir fmt v11 format_error RTTI dvejetainėje | Originalus MIT pranešimas, įskaitant neprivalomą išimtį |
-| tfsxml | 26.10 šaltinio tikslas | Originalus MediaArea MIT pranešimas |
+| fmt | 26.12 tikslas ir fmt v11 format_error RTTI dvejetainėje | Originalus MIT pranešimas, įskaitant neprivalomą išimtį |
+| tfsxml | 26.12 šaltinio tikslas | Originalus MediaArea MIT pranešimas |
 | Android JNI sąsaja | JNI_OnLoad iš tikrųjų eksportuoja tiek šiuolaikinės DLLs; įtraukta JNI antraštė yra iš AOSP | AOSP autorių teisės ir visa Apache licencija 2.0 |
-| libcurl | Pateikiami x86 dvejetainiai failai; faktinės versijos eksportas; dinamiškai naudojamas šiuolaikinių MediaInfo | Originalūs curl pranešimai apie 8.11.0 ir 7.47.1 |
+| libcurl | Pateikiami x86 dvejetainiai failai; faktinės versijos eksportas; dinamiškai naudojamas šiuolaikinių MediaInfo | Originalūs curl pranešimai apie 8.23.0 ir 7.47.1 |
 | Oficialūs ataskaitų vertimai | Visi 38 nepakeisti CSV šaltiniai iš MediaInfo v26.10 kalbų katalogo; 37 ne anglų kalbos lentelės yra įdėtos, o anglų kalba naudoja DLL numatytuosius nustatymus | Tas pats projekto BSD-2-Clause pranešimas išliko bendrame pranešime |
 | MediaInfo piktogramą | Nepakeista oficiali kelių vaizdų piktograma, šaltinio versija f057dd3649bc8692a83863b67770e22c9b9dd81a | Originalus BSD-2-Clause pranešimas ir priskyrimas |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -284,7 +280,7 @@ neįrašyta tuose dvejetainiuose failuose, tikslios versijos reikalavimas neteik
 
 ### Pasirenkami komponentai ir sistemos bibliotekos
 
-- Windows bibliotekos projektai įgalina vykdymo laiką įkeltą libcurl, skirtą MediaInfo 26.10 ir 21.03.
+- Windows bibliotekos projektai įgalina vykdymo laiką įkeltą libcurl, skirtą MediaInfo 26.12 ir 21.03.
   MediaInfo 0.7.60 buvo sukurtas naudojant MEDIAINFO_LIBCURL_NO; jo dvejetainėje programoje taip pat yra
   neįgaliojo palaikymo diagnostika. Žiūrovas niekada neranda, neištraukia ir neįkelia tos komplektuotos
   versijos curl.
@@ -297,9 +293,9 @@ neįrašyta tuose dvejetainiuose failuose, tikslios versijos reikalavimas neteik
 - Joks FFmpeg papildinys nėra perskirstytas.
 - MediaInfo DLLs tiesiogiai importuoja tik KERNEL32.dll. Tai nereiškia, kad nėra jų statiškai susieto vykdymo
   laiko ir pagalbinio kodo.
-- Dabartinis curl tiesiogiai importuoja WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll ir KERNEL32.dll. XP
-  curl tiesiogiai importuoja WS2_32.dll, WLDAP32.dll, ADVAPI32.dll ir KERNEL32.dll. Tai yra Windows
-  komponentai. Jų prieinamumą tikrina Windows krautuvas.
+- Dabartinis curl tiesiogiai importuoja Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll,
+  CRYPT32.dll ir KERNEL32.dll. XP curl tiesiogiai importuoja WS2_32.dll, WLDAP32.dll, ADVAPI32.dll ir
+  KERNEL32.dll. Tai yra Windows komponentai. Jų prieinamumą tikrina Windows krautuvas.
 - Curl praneša Windows Schannel/WinSSL, o ne OpenSSL statymą. Jo pranešta papildoma glaudinimo priklausomybė
   yra statiškai įtraukta zlib. Jokių papildomų išorinių ne Windows DLL tiesioginio importavimo lentelėje nėra.
 - Pati peržiūros priemonė neturi C/C++ vykdymo laiko priklausomybės. Pateiktose trečiosios šalies DLLs yra jų
@@ -334,18 +330,18 @@ inventoriaus laikyti užbaigtu, nepriklausomai sertifikuotu SBOM.
 
 - [MediaInfo perskirstymo sąlygos](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 bibliotekos tikslas](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 bibliotekos tikslas](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 bibliotekos tikslas](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 bibliotekos tikslas](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Vykdymo laikas curl krautuvas](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Vykdymo laikas curl krautuvas](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Sugrupuoti pagalbiniai šaltiniai ir jų pranešimai](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Sugrupuoti pagalbiniai šaltiniai ir jų pranešimai](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib pranešimas](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib šaltinio pranešimai](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 pranešimas](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 pranešimas](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 pranešimas](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Apache licencija 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 aprašymas](https://github.com/MediaArea/MediaConch/blob/master/README.md)

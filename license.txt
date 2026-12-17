@@ -23,7 +23,7 @@ SOFTWARE.
 
 Third-party licenses
 ====================
-MediaInfo library 26.10
+MediaInfo library 26.12
 -----------------------
 This product uses MediaInfo <https://mediaarea.net/MediaInfo> library,
 Copyright (c) 2002-2025 MediaArea.net SARL <Info@MediaArea.net>.
@@ -83,9 +83,9 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-libcurl 8.11.0-DEV
-------------------
-Copyright (c) 1996-2024, Daniel Stenberg, <daniel@haxx.se>, and many
+libcurl 8.23.0
+--------------
+Copyright (c) 1996-2026, Daniel Stenberg, <daniel@haxx.se>, and many
 contributors, see the THANKS file. All rights reserved.
 
 libcurl 7.47.1
@@ -205,7 +205,7 @@ AES
 ---
 Copyright (c) 1998-2013, Brian Gladman, Worcester, UK. All rights reserved.
 
-SHA-1, SHA-2 (MediaInfo 26.10)
+SHA-1, SHA-2 (MediaInfo 26.12)
 ------------------------------
 Copyright (c) 1998-2010, Brian Gladman, Worcester, UK. All rights reserved.
 
@@ -221,7 +221,7 @@ in respect of its operation, including, but not limited to, correctness
 and fitness for purpose.
 
 
-HMAC (MediaInfo 21.03, 26.10), SHA-1, SHA-2 (MediaInfo 21.03)
+HMAC (MediaInfo 21.03, 26.12), SHA-1, SHA-2 (MediaInfo 21.03)
 -------------------------------------------------------------
 Copyright (c) 2002, Dr Brian Gladman, Worcester, UK. All rights reserved.
 

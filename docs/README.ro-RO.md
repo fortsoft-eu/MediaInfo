@@ -37,7 +37,7 @@ părți. Arhiva conține `MediaInfo.exe` și `license.txt` combinate direct la r
 
 Vizualizatorul Win32 este conceput pentru a utiliza Windows NT 4.0 APIs.
 
-Executabilul include trei biblioteci x86 MediaInfo: 26.10 pentru Windows curent, 21.03 din pachetul Windows XP
+Executabilul include trei biblioteci x86 MediaInfo: 26.12 pentru Windows curent, 21.03 din pachetul Windows XP
 și 0.7.60 din pachetul Windows 95–2000. Arhitectura unei biblioteci singură nu determină compatibilitatea sa
 cu sistemul de operare. Vizualizatorul încearcă bibliotecile grupate de la cea mai nouă la cea mai veche și se
 oprește după prima interogare de încărcare și versiune cu succes.
@@ -170,7 +170,7 @@ MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Loca�
 DLLs incompatibile sunt omise. Nu scanează recursiv discul.
 
 Dacă nu se găsește niciun DLL extern compatibil, vizualizatorul încearcă versiunile încorporate în această
-ordine: 26.10, 21.03, 0.7.60. Extrage și testează câte o versiune la un moment dat. Odată ce o versiune se
+ordine: 26.12, 21.03, 0.7.60. Extrage și testează câte o versiune la un moment dat. Odată ce o versiune se
 încarcă cu succes, versiunile mai vechi nu sunt nici extrase, nici testate. Numai distribuirea MediaInfo.exe
 este suficientă; un DLL extern compatibil are întotdeauna prioritate și poate fi actualizat independent.
 
@@ -254,18 +254,14 @@ Acest produs folosește biblioteca MediaInfo, Copyright (c) 2002-2026 MediaArea.
 
 | Resursă | Arhitectură | Versiunea raportată de componentă | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Căile din tabel sunt relative la directorul proiectului MediaInfo.
-
-Biblioteca actuală raportează o versiune de dezvoltare; sursa sa exactă commit nu poate fi recuperată din acel
-șir de versiune. Notificarea de însoțire folosește textul de autorizare și drepturi de autor 8.11.0 din
-amonte, ai cărui termeni de licență sunt prezenți și în seria de dezvoltare.
 
 ### Componente încorporate
 
@@ -273,17 +269,17 @@ amonte, ai cărui termeni de licență sunt prezenți și în seria de dezvoltar
 | --- | --- | --- |
 | MediaInfoLib | Versiuni reale și exporturi Unicode necesare; binare furnizate neschimbate | Drepturi de autor originale specifice versiunii, condiții de redistribuire și declinare a răspunderii |
 | ZenLib | Referințe statice de proiect și ZenLib RTTI încorporate în toate cele trei DLLs; revizuirile legate exact nu sunt furnizate | zlib-stil ZenLib notificare |
-| zlib | Șiruri de versiuni inflate/deflate încorporate: 1.3.2 în MediaInfo 26.10, 1.2.11 în 21.03, 1.2.7 în 0.7.60; curl raportează suplimentar 1.3.1 și 1.2.8 | Notificări originale zlib pentru toate cele cinci versiuni |
+| zlib | Șiruri de versiuni inflate/deflate încorporate: 1.4 în MediaInfo 26.12, 1.2.11 în 21.03, 1.2.7 în 0.7.60; curl raportează suplimentar 1.4 și 1.2.8 | Notificări originale zlib pentru toate cele patru versiuni |
 | TinyXML-2 | Potrivirea țintelor sursă moderne și RTTI binar; incluse în proiectul moștenit, dar nu identificate în mod independent în binarul moștenit eliminat | Anunțul original în stil Lee Thomason zlib păstrat |
 | Brian Gladman AES | Inclus în ambele ținte moderne de bibliotecă din amonte, cu notificări de sursă permisive | 1998–2013 notificare de redistribuire și declinare a răspunderii |
 | Brian Gladman SHA-1/SHA-2 | Ambele tinte moderne; Tabelele constante SHA-256 și SHA-512 prezente în ambele binare moderne | 1998–2010 notificare de redistribuire și declinare a răspunderii |
 | Brian Gladman HMAC | Atât țintele moderne, cât și codul lor de citire curl/S3 | Notificarea originală cu trei condiții, inclusiv paragraful său privind licența alternativă |
 | MD5 | Ținte sursă moderne; Implementarea Colin Plumb afirmă în mod explicit domeniul public | Atribuirea păstrată |
 | Base64 | Antetul Markus Ewald în toți cei trei arbori sursă corespunzători, creditând Bob Withers | Atribuirea originalului de autor păstrată; calificarea de mai jos |
-| fmt | 26.10 țintă și fmt v11 format_error RTTI în binar | Notificare originală MIT, inclusiv excepție opțională |
-| tfsxml | 26.10 sursă țintă | Aviz original MediaArea MIT |
+| fmt | 26.12 țintă și fmt v11 format_error RTTI în binar | Notificare originală MIT, inclusiv excepție opțională |
+| tfsxml | 26.12 sursă țintă | Aviz original MediaArea MIT |
 | Interfață Android JNI | JNI_OnLoad este de fapt exportat atât de DLLs modern; antetul JNI inclus este de la AOSP | AOSP drepturi de autor și licență Apache completă 2.0 |
-| libcurl | Binare furnizate x86; exporturi de versiuni reale; folosit dinamic de MediaInfo modern | Notificări originale curl pentru 8.11.0 și 7.47.1 |
+| libcurl | Binare furnizate x86; exporturi de versiuni reale; folosit dinamic de MediaInfo modern | Notificări originale curl pentru 8.23.0 și 7.47.1 |
 | Traduceri oficiale ale rapoartelor | Toate sursele 38 nemodificate CSV din directorul de limbă MediaInfo v26.10; 37 tabelele non-engleze sunt încorporate, în timp ce limba engleză folosește valorile implicite DLL | Același anunț de proiect BSD-2-Clause reținut în notificarea combinată |
 | pictograma MediaInfo | Pictogramă oficială nemodificată cu mai multe imagini, versiunea sursă f057dd3649bc8692a83863b67770e22c9b9dd81a | Anunț și atribuire BSD-2-Clause originale |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -294,7 +290,7 @@ versiunii pentru dependențele a căror revizuire nu este înregistrată în ace
 
 ### Componente opționale și biblioteci de sistem
 
-- Proiectele de bibliotecă Windows permit libcurl încărcat în timp de execuție pentru MediaInfo 26.10 și
+- Proiectele de bibliotecă Windows permit libcurl încărcat în timp de execuție pentru MediaInfo 26.12 și
   21.03. MediaInfo 0.7.60 a fost construit cu MEDIAINFO_LIBCURL_NO; binarul său conține și diagnosticul de
   asistență pentru dezactivați. Vizionatorul nu descoperă, extrage sau încarcă niciodată curl pentru acea
   versiune în pachet.
@@ -306,9 +302,9 @@ versiunii pentru dependențele a căror revizuire nu este înregistrată în ace
 - Niciun plugin FFmpeg nu este redistribuit.
 - MediaInfo DLLs importă direct numai KERNEL32.dll. Acest lucru nu înseamnă că runtimele lor legate static și
   codul de ajutor sunt absente.
-- curl curent importă direct WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll și KERNEL32.dll. XP curl
-  importă direct WS2_32.dll, WLDAP32.dll, ADVAPI32.dll și KERNEL32.dll. Acestea sunt componente Windows.
-  Disponibilitatea lor este verificată de încărcătorul Windows.
+- curl curent importă direct Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll și
+  KERNEL32.dll. XP curl importă direct WS2_32.dll, WLDAP32.dll, ADVAPI32.dll și KERNEL32.dll. Acestea sunt
+  componente Windows. Disponibilitatea lor este verificată de încărcătorul Windows.
 - Curl raportează Windows Schannel/WinSSL, nu o build OpenSSL. Dependența suplimentară de compresie raportată
   este inclusă static zlib. Nu apare niciun alt extern non-Windows DLL în tabelul său de import direct.
 - Vizualizatorul în sine nu are nicio dependență de rulare C/C++. DLLs terță parte furnizate conțin propriile
@@ -345,18 +341,18 @@ independent.
 
 - [MediaInfo termeni de redistribuire](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 bibliotecă țintă](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 bibliotecă țintă](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 bibliotecă țintă](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 bibliotecă țintă](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Runtime curl încărcător](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Runtime curl încărcător](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Surse de ajutor grupate și notificările acestora](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Surse de ajutor grupate și notificările acestora](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib notificare](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib notificări sursă](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 notificare](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 notificare](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 notificare](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Licență Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 descriere](https://github.com/MediaArea/MediaConch/blob/master/README.md)

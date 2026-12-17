@@ -36,7 +36,7 @@ kökünde içerir.
 
 Win32 görüntüleyici Windows NT 4.0 APIs kullanacak şekilde tasarlanmıştır.
 
-Yürütülebilir dosya üç x86 MediaInfo kitaplığı içerir: geçerli Windows için 26.10, Windows XP paketinden 21.03
+Yürütülebilir dosya üç x86 MediaInfo kitaplığı içerir: geçerli Windows için 26.12, Windows XP paketinden 21.03
 ve Windows 95–2000 paketinden 0.7.60. Bir kütüphanenin mimarisi tek başına işletim sistemi uyumluluğunu
 belirlemez. Görüntüleyici, paketlenmiş kitaplıkları en yeniden en eskiye doğru dener ve ilk başarılı yükleme
 ve sürüm sorgusundan sonra durur.
@@ -160,7 +160,7 @@ Bu kurulum kökleri altında, keşif MediaInfo, MediaArea\MediaInfo, MediaArea, 
 Programs\MediaInfo, Programs\MediaArea\MediaInfo öğesini kontrol eder. Okunamayan konumlar ve uyumsuz DLLs
 atlanır. Diski yinelemeli olarak taramaz.
 
-Uyumlu bir harici DLL bulunamazsa, görüntüleyici yerleşik sürümleri şu sırayla dener: 26.10, 21.03, 0.7.60.
+Uyumlu bir harici DLL bulunamazsa, görüntüleyici yerleşik sürümleri şu sırayla dener: 26.12, 21.03, 0.7.60.
 Her seferinde bir sürümü çıkarır ve test eder. Bir sürüm başarılı bir şekilde yüklendikten sonra eski sürümler
 ne çıkarılır ne de test edilir. MediaInfo.exe'ün tek başına dağıtılması yeterlidir; uyumlu bir harici DLL her
 zaman önceliklidir ve bağımsız olarak güncellenebilir.
@@ -242,18 +242,14 @@ Bu ürün MediaInfo kitaplığını kullanır, Telif Hakkı (c) 2002-2026 MediaA
 
 | Kaynak | Mimarlık | Bileşen tarafından bildirilen sürüm | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Tablodaki yollar MediaInfo proje dizinine göredir.
-
-Geçerli kitaplık bir geliştirme sürümünü rapor eder; tam kaynağı commit bu sürüm dizesinden kurtarılamaz.
-Ekteki bildirimde, lisans koşulları geliştirme serisinde de mevcut olan yukarı yöndeki 8.11.0 telif hakkı ve
-izin metni kullanılmaktadır.
 
 ### Dâhil edilen bileşenler
 
@@ -261,17 +257,17 @@ izin metni kullanılmaktadır.
 | --- | --- | --- |
 | MediaInfoLib | Gerçek sürümler ve gerekli Unicode dışa aktarımları; değişmeden sağlanan ikili dosyalar | Sürüme özel orijinal telif hakkı, yeniden dağıtım koşulları ve sorumluluk reddi beyanı |
 | ZenLib | Statik proje referansları ve üç DLLs'nin tamamında yerleşik ZenLib RTTI; tam bağlantılı revizyonlar sağlanmadı | zlib tarzı ZenLib bildirimi |
-| zlib | Gömülü inflate/deflate sürüm dizeleri: MediaInfo içinde 1.3.2 26.10, 21.03 içinde 1.2.11, 0.7.60 içinde 1.2.7; curl ek olarak 1.3.1 ve 1.2.8 rapor eder | Beş sürümün tümü için orijinal zlib bildirimleri |
+| zlib | Gömülü inflate/deflate sürüm dizeleri: MediaInfo içinde 1.4 26.12, 21.03 içinde 1.2.11, 0.7.60 içinde 1.2.7; curl ek olarak 1.4 ve 1.2.8 rapor eder | Dört sürümün tümü için orijinal zlib bildirimleri |
 | TinyXML-2 | Modern kaynak hedeflerini ve ikili RTTI'yi eşleştirme; eski projeye dahil edilmiş, ancak çıkarılmış eski ikili dosyada bağımsız olarak tanımlanmamış | Orijinal Lee Thomason zlib tarzı bildirim korundu |
 | Brian Gladman AES | Eşleşen izin verici kaynak bildirimleriyle birlikte her iki modern yukarı akış kitaplık hedefine dahil edilmiştir | 1998–2013 yeniden dağıtım bildirimi ve sorumluluk reddi beyanı |
 | Brian Gladman SHA-1/SHA-2 | Hem modern hedefler; SHA-256 ve SHA-512 sabit tabloları her iki modern ikili dosyada da mevcut | 1998–2010 yeniden dağıtım bildirimi ve sorumluluk reddi beyanı |
 | Brian Gladman HMAC | Hem modern hedefler hem de onların curl/S3 okuyucu kodları | Alternatif lisans paragrafı da dahil olmak üzere orijinal üç koşullu bildirim |
 | MD5 | Modern kaynak hedefleri; Colin Plumb uygulaması açıkça kamuya açık alanı belirtiyor | İlişkilendirme korundu |
 | Base64 | Karşılık gelen üç kaynak ağacının tümünde Markus Ewald başlığı, Bob Withers'e atıfta bulunulur | Orijinal yazarlık özelliği korundu; aşağıdaki yeterlilik |
-| fmt | İkili dosyada 26.10 hedefi ve fmt v11 format_error RTTI | İsteğe bağlı istisna dahil orijinal MIT bildirimi |
-| tfsxml | 26.10 kaynak hedefi | Orijinal MediaArea MIT bildirimi |
+| fmt | İkili dosyada 26.12 hedefi ve fmt v11 format_error RTTI | İsteğe bağlı istisna dahil orijinal MIT bildirimi |
+| tfsxml | 26.12 kaynak hedefi | Orijinal MediaArea MIT bildirimi |
 | Android JNI arayüzü | JNI_OnLoad aslında hem modern DLLs tarafından dışa aktarılır; dahil edilen JNI başlığı AOSP'dendir | AOSP telif hakkı ve eksiksiz Apache Lisansı 2.0 |
-| libcurl | Sağlanan x86 ikili dosyaları; gerçek sürüm aktarımları; modern MediaInfo tarafından dinamik olarak kullanılır | 8.11.0 ve 7.47.1 için orijinal curl bildirimleri |
+| libcurl | Sağlanan x86 ikili dosyaları; gerçek sürüm aktarımları; modern MediaInfo tarafından dinamik olarak kullanılır | 8.23.0 ve 7.47.1 için orijinal curl bildirimleri |
 | Resmî rapor çevirileri | MediaInfo v26.10 dil dizinindeki tüm 38 değiştirilmemiş CSV kaynakları; 37 İngilizce olmayan tablolar gömülüdür, İngilizce ise DLL varsayılanlarını kullanır | Aynı proje BSD-2-Clause bildirimi birleştirilmiş bildirimde tutuldu |
 | MediaInfo simgesi | Değiştirilmemiş resmi çoklu görüntü simgesi, kaynak revizyonu f057dd3649bc8692a83863b67770e22c9b9dd81a | Orijinal BSD-2-Clause bildirimi ve atıf |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -282,7 +278,7 @@ kaydedilmeyen bağımlılıklar için tam sürüm talebinde bulunulmaz.
 
 ### İsteğe bağlı bileşenler ve sistem kitaplıkları
 
-- Windows kütüphane projeleri, MediaInfo 26.10 ve 21.03 için çalışma zamanı yüklü libcurl'yi etkinleştirir.
+- Windows kütüphane projeleri, MediaInfo 26.12 ve 21.03 için çalışma zamanı yüklü libcurl'yi etkinleştirir.
   MediaInfo 0.7.60, MEDIAINFO_LIBCURL_NO ile oluşturuldu; ikili dosyası aynı zamanda devre dışı bırakılmış
   destek teşhisini de içerir. Görüntüleyici, bu paketlenmiş sürüm için curl'i hiçbir zaman keşfetmez, çıkarmaz
   veya yüklemez.
@@ -295,9 +291,9 @@ kaydedilmeyen bağımlılıklar için tam sürüm talebinde bulunulmaz.
 - Hiçbir FFmpeg eklentisi yeniden dağıtılmaz.
 - MediaInfo DLLs doğrudan yalnızca KERNEL32.dll'yi içe aktarır. Bu, statik olarak bağlantılı çalışma
   zamanlarının ve yardımcı kodlarının olmadığı anlamına gelmez.
-- Mevcut curl doğrudan WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll ve KERNEL32.dll'yi içe aktarır. XP
-  curl doğrudan WS2_32.dll, WLDAP32.dll, ADVAPI32.dll ve KERNEL32.dll'yi içe aktarır. Bunlar Windows
-  bileşenleridir. Kullanılabilirlikleri Windows yükleyici tarafından kontrol edilir.
+- Mevcut curl doğrudan Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll ve
+  KERNEL32.dll'yi içe aktarır. XP curl doğrudan WS2_32.dll, WLDAP32.dll, ADVAPI32.dll ve KERNEL32.dll'yi içe
+  aktarır. Bunlar Windows bileşenleridir. Kullanılabilirlikleri Windows yükleyici tarafından kontrol edilir.
 - Curl, Windows Schannel/WinSSL rapor eder, OpenSSL yapısını değil. Bildirilen ek sıkıştırma bağımlılığı zlib
   statik olarak eklenmiştir. Doğrudan içe aktarma tablosunda Windows DLL olmayan ek harici bir öğe görünmüyor.
 - Görüntüleyicinin kendisinin C/C++ çalışma zamanı bağımlılığı yoktur. Sağlanan üçüncü taraf DLLs kendi
@@ -332,18 +328,18 @@ olarak onaylanmış bir SBOM olarak ele alınmasını engeller.
 
 - [MediaInfo yeniden dağıtım şartları](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 kitaplık hedefi](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 kitaplık hedefi](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 kitaplık hedefi](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 kitaplık hedefi](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Çalışma zamanı curl yükleyici](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Çalışma zamanı curl yükleyici](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Paketlenmiş yardımcı kaynaklar ve bunların bildirimleri](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Paketlenmiş yardımcı kaynaklar ve bunların bildirimleri](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib bildirimi](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib kaynak bildirimleri](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 bildirimi](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 bildirimi](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 bildirimi](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Apache Lisansı 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 açıklaması](https://github.com/MediaArea/MediaConch/blob/master/README.md)

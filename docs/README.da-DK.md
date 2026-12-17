@@ -36,7 +36,7 @@ Arkivet indeholder `MediaInfo.exe` og den kombinerede `license.txt` direkte ved 
 
 Win32 fremviseren er designet til at bruge Windows NT 4.0 APIs.
 
-Den eksekverbare indeholder tre x86 MediaInfo biblioteker: 26.10 for nuværende Windows, 21.03 fra Windows XP
+Den eksekverbare indeholder tre x86 MediaInfo biblioteker: 26.12 for nuværende Windows, 21.03 fra Windows XP
 pakken og 0.7.60 fra Windows 95–2000 pakken. Et biblioteks arkitektur alene bestemmer ikke dets
 operativsystemkompatibilitet. Seeren prøver de medfølgende biblioteker fra nyeste til ældste og stopper efter
 den første succesfulde indlæsning og versionsforespørgsel.
@@ -154,7 +154,7 @@ MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Ulæs
 inkompatible DLLs springes over. Det scanner ikke disken rekursivt.
 
 Hvis der ikke findes nogen kompatibel ekstern DLL, prøver fremviseren de indlejrede versioner i denne
-rækkefølge: 26.10, 21.03, 0.7.60. Den udtrækker og tester én version ad gangen. Når først en version er
+rækkefølge: 26.12, 21.03, 0.7.60. Den udtrækker og tester én version ad gangen. Når først en version er
 indlæst, bliver ældre versioner hverken udtrukket eller testet. At distribuere MediaInfo.exe alene er
 tilstrækkeligt; en kompatibel ekstern DLL har altid prioritet og kan opdateres uafhængigt.
 
@@ -237,18 +237,14 @@ Dette produkt bruger MediaInfo-biblioteket, Copyright (c) 2002-2026 MediaArea.ne
 
 | Ressource | Arkitektur | Version rapporteret af komponenten | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Stierne i tabellen er relative til projektmappen MediaInfo.
-
-Det aktuelle bibliotek rapporterer en udviklingsversion; dens nøjagtige kilde commit kan ikke gendannes fra
-den versionsstreng. Dens medfølgende meddelelse bruger upstream 8.11.0 copyright- og tilladelsesteksten, hvis
-licensbetingelser også er til stede i udviklingsserien.
 
 ### Indbyggede komponenter
 
@@ -256,17 +252,17 @@ licensbetingelser også er til stede i udviklingsserien.
 | --- | --- | --- |
 | MediaInfoLib | Faktiske versioner og påkrævet Unicode-eksport; uændret leverede binære filer | Versionsspecifik original ophavsret, videredistributionsbetingelser og ansvarsfraskrivelse |
 | ZenLib | Statiske projektreferencer og indlejret ZenLib RTTI i alle tre DLLs; eksakt linkede revisioner leveres ikke | zlib-stil ZenLib meddelelse |
-| zlib | Indlejrede inflate/deflate versionsstrenge: 1.3.2 i MediaInfo 26.10, 1.2.11 i 21.03, 1.2.7 i 0.7.60; curl rapporterer desuden 1.3.1 og 1.2.8 | Originale zlib meddelelser for alle fem versioner |
+| zlib | Indlejrede inflate/deflate versionsstrenge: 1.4 i MediaInfo 26.12, 1.2.11 i 21.03, 1.2.7 i 0.7.60; curl rapporterer desuden 1.4 og 1.2.8 | Originale zlib meddelelser for alle fire versioner |
 | TinyXML-2 | Matchende moderne kildemål og binære RTTI; inkluderet i legacy-projektet, men ikke uafhængigt identificeret i den strippede legacy-binære | Original Lee Thomason zlib-stil meddelelse bevaret |
 | Brian Gladman AES | Inkluderet i begge moderne upstream-biblioteksmål, med matchende tilladelige kildemeddelelser | 1998–2013 omfordelingsmeddelelse og ansvarsfraskrivelse |
 | Brian Gladman SHA-1/SHA-2 | Både moderne mål; SHA-256 og SHA-512 konstanttabeller til stede i begge moderne binære filer | 1998–2010 omfordelingsmeddelelse og ansvarsfraskrivelse |
 | Brian Gladman HMAC | Både moderne mål og deres curl/S3 læsekode | Oprindelig meddelelse med tre betingelser, herunder dens alternative licensparagraf |
 | MD5 | Moderne kildemål; Colin Plumb implementering angiver eksplicit offentligt domæne | Tilskrivning bibeholdt |
 | Base64 | Markus Ewald header i alle tre tilsvarende kildetræer, kreditering Bob Withers | Den oprindelige forfatterskabstilskrivning bevares; kvalifikation nedenfor |
-| fmt | 26.10 mål og fmt v11 format_error RTTI i binær | Original MIT meddelelse, inklusive valgfri undtagelse |
-| tfsxml | 26.10 kildemål | Original MediaArea MIT meddelelse |
+| fmt | 26.12 mål og fmt v11 format_error RTTI i binær | Original MIT meddelelse, inklusive valgfri undtagelse |
+| tfsxml | 26.12 kildemål | Original MediaArea MIT meddelelse |
 | Android JNI interface | JNI_OnLoad eksporteres faktisk af både moderne DLLs; den medfølgende JNI header er fra AOSP | AOSP copyright og komplet Apache-licens 2.0 |
-| libcurl | Leveret x86 binære filer; faktiske version eksport; dynamisk brugt af moderne MediaInfo | Originale curl meddelelser for 8.11.0 og 7.47.1 |
+| libcurl | Leveret x86 binære filer; faktiske version eksport; dynamisk brugt af moderne MediaInfo | Originale curl meddelelser for 8.23.0 og 7.47.1 |
 | Officielle rapportoversættelser | Alle 38 umodificerede CSV kilder fra sprogbiblioteket MediaInfo v26.10; 37 ikke-engelske tabeller er indlejret, mens engelsk bruger DLL standardindstillinger | Samme projekt BSD-2-Clause meddelelse bevaret i den kombinerede meddelelse |
 | MediaInfo ikon | Uændret officielt multibillede-ikon, kilderevision f057dd3649bc8692a83863b67770e22c9b9dd81a | Original BSD-2-Clause meddelelse og tilskrivning |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -277,7 +273,7 @@ afhængigheder, hvis revision ikke er registreret i disse binære filer.
 
 ### Valgfrie komponenter og systembiblioteker
 
-- Windows biblioteksprojekterne muliggør runtime-loaded libcurl for MediaInfo 26.10 og 21.03. MediaInfo 0.7.60
+- Windows biblioteksprojekterne muliggør runtime-loaded libcurl for MediaInfo 26.12 og 21.03. MediaInfo 0.7.60
   blev bygget med MEDIAINFO_LIBCURL_NO; dens binære indhold indeholder også diagnosticeringen af deaktiveret
   understøttelse. Seeren opdager, udtrækker eller indlæser aldrig curl for den medfølgende version.
 - libmms er deaktiveret i alle tre medfølgende Windows DLLs, som bekræftet af deres indlejrede
@@ -288,9 +284,9 @@ afhængigheder, hvis revision ikke er registreret i disse binære filer.
 - Intet FFmpeg-plugin er omdistribueret.
 - MediaInfo DLLs importerer kun direkte KERNEL32.dll. Dette betyder ikke, at deres statisk forbundne runtime
   og hjælpekode mangler.
-- Nuværende curl importerer direkte WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll og KERNEL32.dll. XP curl
-  importerer direkte WS2_32.dll, WLDAP32.dll, ADVAPI32.dll og KERNEL32.dll. Disse er Windows komponenter.
-  Deres tilgængelighed kontrolleres af Windows loaderen.
+- Nuværende curl importerer direkte Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll,
+  CRYPT32.dll og KERNEL32.dll. XP curl importerer direkte WS2_32.dll, WLDAP32.dll, ADVAPI32.dll og
+  KERNEL32.dll. Disse er Windows komponenter. Deres tilgængelighed kontrolleres af Windows loaderen.
 - Curl rapporterer Windows Schannel/WinSSL, ikke en OpenSSL build. Dens rapporterede yderligere
   kompressionsafhængighed er statisk inkluderet zlib. Ingen yderligere ekstern ikke-Windows DLL vises i dens
   direkte importtabel.
@@ -328,18 +324,18 @@ certificeret SBOM.
 
 - [MediaInfo omfordelingsbetingelser](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 biblioteksmål](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 biblioteksmål](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 biblioteksmål](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 biblioteksmål](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Runtime curl loader](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Runtime curl loader](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Medfølgende hjælpekilder og deres meddelelser](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Medfølgende hjælpekilder og deres meddelelser](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib meddelelse](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib kildebemærkninger](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 meddelelse](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 meddelelse](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 meddelelse](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Apache-licens 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 beskrivelse](https://github.com/MediaArea/MediaConch/blob/master/README.md)

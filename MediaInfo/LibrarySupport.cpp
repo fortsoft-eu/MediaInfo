@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.0
+ * Last modified for version 1.2.4.0
  */
 
 #include "LibrarySupport.h"
@@ -49,8 +49,8 @@ const wchar_t curlLibraryName[] = L"libcurl.dll";
 const wchar_t webpLibraryName[] = L"libwebp.dll";
 
 /// Bundled-library versions used by discovery and the About product header.
-const wchar_t* const bundledMediaInfoVersions[] = { L"26.10", L"21.03", L"0.7.60" };
-const wchar_t bundledCurlVersions[] = L"8.11.0-DEV, 7.47.1";
+const wchar_t* const bundledMediaInfoVersions[] = { L"26.12", L"21.03", L"0.7.60" };
+const wchar_t bundledCurlVersions[] = L"8.23.0, 7.47.1";
 
 /// Packed-resource signature and the cross-process extraction mutex.
 static const DWORD packedSignature = 0x4D494450;

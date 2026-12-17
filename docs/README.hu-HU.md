@@ -38,7 +38,7 @@ fájlverziójával. Az archívum közvetlenül a gyökérben tartalmazza a `Medi
 
 A Win32 megjelenítőt a Windows NT 4.0 APIs használatára tervezték.
 
-A végrehajtható fájl három x86 MediaInfo könyvtárat tartalmaz: 26.10 az aktuális Windows, 21.03 a Windows XP
+A végrehajtható fájl három x86 MediaInfo könyvtárat tartalmaz: 26.12 az aktuális Windows, 21.03 a Windows XP
 csomagból és 0.7.60 a Windows 95–2000 csomagból. Egy könyvtár architektúrája önmagában nem határozza meg az
 operációs rendszer kompatibilitását. A megjelenítő megpróbálja a kötegelt könyvtárakat a legújabbtól a
 legrégebbiig, és leáll az első sikeres betöltés és verzió lekérdezés után.
@@ -169,7 +169,7 @@ MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Az ol
 inkompatibilis DLLs kihagyásra kerülnek. Nem vizsgálja rekurzív módon a lemezt.
 
 Ha nem található kompatibilis külső DLL, a megjelenítő a beágyazott verziókkal próbálkozik a következő
-sorrendben: 26.10, 21.03, 0.7.60. Egyszerre egy verziót bont ki és tesztel. Ha egy verzió sikeresen
+sorrendben: 26.12, 21.03, 0.7.60. Egyszerre egy verziót bont ki és tesztel. Ha egy verzió sikeresen
 betöltődik, a régebbi verziók nem kerülnek kibontásra és tesztelésre. A MediaInfo.exe terjesztése önmagában
 elegendő; egy kompatibilis külső DLL mindig elsőbbséget élvez, és függetlenül frissíthető.
 
@@ -254,18 +254,14 @@ Ez a termék a MediaInfo könyvtárat használja, Copyright (c) 2002-2026 MediaA
 
 | Forrás | Építészet | Az összetevő által jelentett verzió | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 A táblázat elérési útjai a MediaInfo projektkönyvtárához viszonyítottak.
-
-A jelenlegi könyvtár fejlesztési verziót közöl; pontos forrása commit nem állítható vissza ebből a
-verzió-karakterláncból. A kísérő közlemény az upstream 8.11.0 szerzői jogi és engedélyszöveget használja,
-amelynek licencfeltételei szintén jelen vannak a fejlesztési sorozatban.
 
 ### Beépített összetevők
 
@@ -273,17 +269,17 @@ amelynek licencfeltételei szintén jelen vannak a fejlesztési sorozatban.
 | --- | --- | --- |
 | MediaInfoLib | A tényleges verziók és a szükséges Unicode-exportok; változatlan binárisok | Verzióspecifikus eredeti szerzői jog, továbbterjesztési feltételek és felelősség kizárása |
 | ZenLib | Statikus projekthivatkozások és beágyazott ZenLib RTTI mindhárom DLLs-ba; a pontos linkelt változatok nincsenek megadva | zlib-stílusú ZenLib megjegyzés |
-| zlib | Beágyazott inflate/deflate verziójú karakterláncok: 1.3.2 in MediaInfo 26.10, 1.2.11 in 21.03, 1.2.7 in 0.7.60; curl emellett 1.3.1 és 1.2.8 jelentéseket is tartalmaz | Eredeti zlib megjegyzések mind az öt verzióhoz |
+| zlib | Beágyazott inflate/deflate verziójú karakterláncok: 1.4 in MediaInfo 26.12, 1.2.11 in 21.03, 1.2.7 in 0.7.60; curl emellett 1.4 és 1.2.8 jelentéseket is tartalmaz | Eredeti zlib megjegyzések mind a négy verzióhoz |
 | TinyXML-2 | Megfelelő modern forráscélok és bináris RTTI; szerepel az örökölt projektben, de nincs önállóan azonosítva a törölt örökölt binárisban | Az eredeti Lee Thomason zlib stílusú megjegyzés megmarad |
 | Brian Gladman AES | Mindkét modern upstream könyvtári célban megtalálható, megfelelő megengedő forrásmegjegyzésekkel | 1998–2013 újraterjesztési közlemény és felelősségkizárás |
 | Brian Gladman SHA-1/SHA-2 | Mindkét modern célpont; A SHA-256 és a SHA-512 konstans táblák mindkét modern binárisban megtalálhatók | 1998–2010 újraterjesztési közlemény és felelősségkizárás |
 | Brian Gladman HMAC | Mind a modern célpontok, mind a curl/S3 olvasókódjuk | Eredeti három feltételre vonatkozó értesítés, beleértve az alternatív licenciát is |
 | MD5 | Modern forráscélok; A Colin Plumb megvalósítás kifejezetten közterületet ír elő | A hozzárendelés megtartva |
 | Base64 | Markus Ewald fejléc mindhárom megfelelő forrásfában, Bob Withers jóváírással | Az eredeti szerzői megjelölés megtartva; alatti minősítést |
-| fmt | 26.10 cél és fmt v11 format_error RTTI a binárisban | Eredeti MIT értesítés, beleértve az opcionális kivételt |
-| tfsxml | 26.10 forráscél | Eredeti MediaArea MIT közlemény |
+| fmt | 26.12 cél és fmt v11 format_error RTTI a binárisban | Eredeti MIT értesítés, beleértve az opcionális kivételt |
+| tfsxml | 26.12 forráscél | Eredeti MediaArea MIT közlemény |
 | Android JNI felület | A JNI_OnLoad-t valójában mindkét modern DLLs exportálja; a mellékelt JNI fejléc a AOSP-ból származik | AOSP szerzői jog és teljes Apache licenc 2.0 |
-| libcurl | Mellékelt x86 binárisok; tényleges verzióexportok; dinamikusan használja a modern MediaInfo | Eredeti curl közlemények 8.11.0 és 7.47.1 |
+| libcurl | Mellékelt x86 binárisok; tényleges verzióexportok; dinamikusan használja a modern MediaInfo | Eredeti curl közlemények 8.23.0 és 7.47.1 |
 | Hivatalos jelentésfordítások | Minden 38 módosítatlan CSV forrás a MediaInfo v26.10 nyelvi könyvtárból; A 37 nem angol nyelvű táblázatok be vannak ágyazva, míg az angol az DLL alapértelmezett értékeket használja | Ugyanaz a projekt BSD-2-Clause közleménye megmaradt a kombinált közleményben |
 | MediaInfo ikonra | Módosítatlan hivatalos többképes ikon, forrásverzió f057dd3649bc8692a83863b67770e22c9b9dd81a | Eredeti BSD-2-Clause megjegyzés és forrásmegjelölés |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -294,7 +290,7 @@ revíziója nincs rögzítve ezekben a binárisokban.
 
 ### Opcionális összetevők és rendszerkönyvtárak
 
-- A Windows könyvtárprojektek lehetővé teszik a futásidejű libcurl-t a MediaInfo 26.10 és az 21.03 számára.
+- A Windows könyvtárprojektek lehetővé teszik a futásidejű libcurl-t a MediaInfo 26.12 és az 21.03 számára.
   MediaInfo 0.7.60 MEDIAINFO_LIBCURL_NO-val készült; binárisa a letiltott támogatás diagnosztikát is
   tartalmazza. A megjelenítő soha nem fedezi fel, nem bontja ki vagy tölti be a curl fájlt az adott csomagban
   található verzióhoz.
@@ -306,9 +302,10 @@ revíziója nincs rögzítve ezekben a binárisokban.
 - Nincs FFmpeg bővítmény újraterjesztve.
 - A MediaInfo DLLs csak közvetlenül importál KERNEL32.dll. Ez nem jelenti azt, hogy a statikusan összekapcsolt
   futási környezet és a segédkód hiányzik.
-- Az aktuális curl közvetlenül importálja a következőt: WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll és
-  KERNEL32.dll. A XP curl közvetlenül importálja a WS2_32.dll, WLDAP32.dll, ADVAPI32.dll és KERNEL32.dll
-  fájlokat. Ezek Windows komponensek. Elérhetőségüket a Windows betöltő ellenőrzi.
+- Az aktuális curl közvetlenül importálja a következőt: Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll,
+  ADVAPI32.dll, CRYPT32.dll és KERNEL32.dll. A XP curl közvetlenül importálja a WS2_32.dll, WLDAP32.dll,
+  ADVAPI32.dll és KERNEL32.dll fájlokat. Ezek Windows komponensek. Elérhetőségüket a Windows betöltő
+  ellenőrzi.
 - Curl jelentések Windows Schannel/WinSSL, nem pedig OpenSSL build. A jelentett további tömörítési függősége
   statikusan szerepel zlib. A közvetlen importálási táblájában nem jelenik meg további külső nem Windows DLL.
 - Magának a megjelenítőnek nincs C/C++ futásidejű függősége. A mellékelt, harmadik féltől származó DLLs saját
@@ -343,18 +340,18 @@ megakadályozzák, hogy ezt a készletet teljes, független tanúsítvánnyal re
 
 - [MediaInfo újraelosztási feltételek](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 könyvtár cél](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 könyvtár cél](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 könyvtár cél](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 könyvtár cél](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Futásidejű curl betöltő](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Futásidejű curl betöltő](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Csatolt segítő források és értesítéseik](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Csatolt segítő források és értesítéseik](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib megjegyzés](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib forrás megjegyzései](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 megjegyzés](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 megjegyzés](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 megjegyzés](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Apache licenc 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 leírás](https://github.com/MediaArea/MediaConch/blob/master/README.md)

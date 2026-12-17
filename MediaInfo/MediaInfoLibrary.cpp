@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.4.0
  */
 
 #include "MediaInfoLibrary.h"
@@ -311,7 +311,7 @@ bool MediaInfoLibrary::Discover(const wchar_t* curlPath, const wchar_t* reportLa
     }
     wchar_t failure[512];
     lstrcpynW(failure, error, 512);
-    const UINT resources[] = { IDR_LIBRARY_2610, IDR_LIBRARY_2103, IDR_LIBRARY_0760 };
+    const UINT resources[] = { IDR_LIBRARY_2612, IDR_LIBRARY_2103, IDR_LIBRARY_0760 };
     for (int index = 0; index < 3; ++index) {
         wchar_t extracted[MAX_PATH];
         if (ExtractBundledLibrary(resources[index], bundledMediaInfoVersions[index], extracted, error, 512)) {

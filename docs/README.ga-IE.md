@@ -38,7 +38,7 @@ fréamh.
 
 Tá an t-amharcóir Win32 deartha chun Windows NT 4.0 APIs a úsáid.
 
-Áirítear leis an inrite trí leabharlann x86 MediaInfo: 26.10 don Windows reatha, 21.03 ón bpacáiste Windows XP
+Áirítear leis an inrite trí leabharlann x86 MediaInfo: 26.12 don Windows reatha, 21.03 ón bpacáiste Windows XP
 agus 0.7.60 ón bpacáiste Windows 95–2000. Ní chinneann ailtireacht leabharlainne amháin comhoiriúnacht an
 chórais oibriúcháin. Déanann an breathnóir iarracht na leabharlanna cuachta ón gceann is nua go dtí an duine
 is sine agus stopann sé tar éis an chéad cheist maidir le hualach agus leagan rathúil.
@@ -172,7 +172,7 @@ MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Ní d
 a léamh agus DLLs nach bhfuil comhoiriúnach. Ní dhéanann sé scanadh athchúrsach ar an diosca.
 
 Mura bhfaightear DLL seachtrach comhoiriúnach, déanann an t-amharcóir iarracht na leaganacha leabaithe san ord
-seo: 26.10, 21.03, 0.7.60. Déanann sé sleachta agus triail leagan amháin ag an am. Chomh luath agus a lódálann
+seo: 26.12, 21.03, 0.7.60. Déanann sé sleachta agus triail leagan amháin ag an am. Chomh luath agus a lódálann
 leagan go rathúil, ní bhaintear ná ní thástáiltear leaganacha níos sine. Is leor MediaInfo.exe a dháileadh ina
 aonar; bíonn tosaíocht i gcónaí ag DLL seachtrach comhoiriúnach agus is féidir é a nuashonrú go neamhspleách.
 
@@ -260,18 +260,14 @@ atá corpraithe go statach, deilbhíní agus táblaí aistriúcháin oifigiúil.
 
 | Acmhainn | Ailtireacht | Leagan a thuairiscigh an chomhpháirt | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Tá na cosáin sa tábla coibhneasta le heolaire tionscadail MediaInfo.
-
-Tuairiscíonn an leabharlann reatha leagan forbartha; ní féidir a fhoinse cruinn commit a aisghabháil ón
-teaghrán leagain sin. Úsáideann an fógra a ghabhann leis seo an téacs cóipchirt agus ceada réamhtheachtacha
-8.11.0, a bhfuil téarmaí an cheadúnais i láthair sa tsraith forbartha freisin.
 
 ### Comhpháirteanna ionchorpraithe
 
@@ -279,17 +275,17 @@ teaghrán leagain sin. Úsáideann an fógra a ghabhann leis seo an téacs cóip
 | --- | --- | --- |
 | MediaInfoLib | Leaganacha iarbhír agus onnmhairí Unicode riachtanacha; dénártha soláthraithe gan athrú | Bunchóipcheart leagan-shonrach, coinníollacha athdháilte agus séanadh |
 | ZenLib | Tagairtí tionscadail statacha agus ZenLib RTTI leabaithe i ngach ceann de na trí DLLs; níor soláthraíodh leasuithe nasctha beachta | zlib-stíl ZenLib fógra |
-| zlib | Teaghráin leagain inflate/deflate leabaithe: 1.3.2 in MediaInfo 26.10, 1.2.11 in 21.03, 1.2.7 in 0.7.60; Tuairiscíonn curl freisin 1.3.1 agus 1.2.8 | Bunfhógraí zlib do na cúig leagan ar fad |
+| zlib | Teaghráin leagain inflate/deflate leabaithe: 1.4 in MediaInfo 26.12, 1.2.11 in 21.03, 1.2.7 in 0.7.60; Tuairiscíonn curl freisin 1.4 agus 1.2.8 | Bunfhógraí zlib do na ceithre leagan ar fad |
 | TinyXML-2 | Spriocanna foinse nua-aimseartha a mheaitseáil agus RTTI dénártha; san áireamh sa tionscadal oidhreachta, ach nach bhfuil aitheanta go neamhspleách sa dénártha oidhreacht stripped | Bunfhógra Lee Thomason zlib coinnithe |
 | Brian Gladman AES | Áirithe sa dá sprioc leabharlainne in aghaidh an tsrutha nua-aimseartha, le fógraí foinse ceadaithe a mheaitseáil | 1998–2013 fógra athdháilte agus séanadh |
 | Brian Gladman SHA-1/SHA-2 | An dá sprioc nua-aimseartha; Tá táblaí tairiseacha SHA-256 agus SHA-512 i láthair sa dá dhénártha nua-aimseartha | 1998–2010 fógra athdháilte agus séanadh |
 | Brian Gladman HMAC | An dá sprioc nua-aimseartha agus a gcód léitheora curl/S3 | Fógra bunaidh trí choinníoll, lena n-áirítear a mhír um cheadúnas malartach |
 | MD5 | Spriocanna foinse nua-aimseartha; Luann cur i bhfeidhm Colin Plumb go sainráite san fhearann poiblí | Coinníodh an chion |
 | Base64 | Markus Ewald ceanntásc sna trí chrann foinse chomhfhreagracha, ag creidiúnú Bob Withers | Coinníodh sannadh an údair bhunaidh; cáilíocht thíos |
-| fmt | sprioc 26.10 agus fmt v11 format_error RTTI sa dénártha | Fógra bunaidh MIT, lena n-áirítear eisceacht roghnach |
-| tfsxml | 26.10 sprioc foinse | Fógra bunaidh MediaArea MIT |
+| fmt | sprioc 26.12 agus fmt v11 format_error RTTI sa dénártha | Fógra bunaidh MIT, lena n-áirítear eisceacht roghnach |
+| tfsxml | 26.12 sprioc foinse | Fógra bunaidh MediaArea MIT |
 | Android JNI comhéadan | onnmhairítear JNI_OnLoad iarbhír ag an dá DLLs nua-aimseartha; tá an ceanntásc JNI san áireamh ó AOSP | AOSP cóipcheart agus comhlánaigh Ceadúnas Apache 2.0 |
-| libcurl | Soláthraíodh x86 dénártha; onnmhairí leagan iarbhír; in úsáid go dinimiciúil ag MediaInfo nua-aimseartha | Bunfhógraí curl do 8.11.0 agus 7.47.1 |
+| libcurl | Soláthraíodh x86 dénártha; onnmhairí leagan iarbhír; in úsáid go dinimiciúil ag MediaInfo nua-aimseartha | Bunfhógraí curl do 8.23.0 agus 7.47.1 |
 | Aistriúcháin oifigiúla tuairiscí | Gach foinse 38 neamhmhodhnaithe CSV ón eolaire teangacha MediaInfo v26.10; Tá táblaí neamh-Bhéarla leabaithe 37, agus úsáideann an Béarla DLL réamhshocraithe | Tionscadal céanna BSD-2-Clause fógra coinnithe san fhógra comhcheangailte |
 | MediaInfo deilbhín | Deilbhín oifigiúil ilíomhánna neamhathraithe, athbhreithniú foinse f057dd3649bc8692a83863b67770e22c9b9dd81a | Bunfhógra BSD-2-Clause agus sannadh |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -301,7 +297,7 @@ ar leagan cruinn maidir le cleithiúnaithe nach bhfuil a n-athbhreithniú taifea
 ### Comhpháirteanna roghnacha agus leabharlanna córais
 
 - Cumasaíonn na tionscadail leabharlainne Windows libcurl atá luchtaithe ag am rite le haghaidh MediaInfo
-  26.10 agus 21.03. Tógadh MediaInfo 0.7.60 le MEDIAINFO_LIBCURL_NO; ina dhénártha tá an diagnóisic le
+  26.12 agus 21.03. Tógadh MediaInfo 0.7.60 le MEDIAINFO_LIBCURL_NO; ina dhénártha tá an diagnóisic le
   tacaíocht do dhaoine faoi mhíchumas. Ní fhaigheann an breathnóir amach, ní bhaintear as nó ní lódálann sé
   curl don leagan cuachta sin.
 - Tá libmms díchumasaithe i ngach ceann de na trí Windows DLLs arna soláthar, mar atá deimhnithe ag a
@@ -313,9 +309,9 @@ ar leagan cruinn maidir le cleithiúnaithe nach bhfuil a n-athbhreithniú taifea
 - Níl aon bhreiseán FFmpeg athdháilte.
 - Ní allmhairíonn an MediaInfo DLLs ach KERNEL32.dll. Ní chiallaíonn sé seo go bhfuil a n-am rite atá nasctha
   go statach agus a gcód cúntóra as láthair.
-- Allmhairíonn curl reatha WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll agus KERNEL32.dll go díreach.
-  Allmhairíonn XP curl WS2_32.dll, WLDAP32.dll, ADVAPI32.dll agus KERNEL32.dll go díreach. Is comhpháirteanna
-  Windows iad seo. Seiceálann an lódóir Windows a infhaighteacht.
+- Allmhairíonn curl reatha Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll agus
+  KERNEL32.dll go díreach. Allmhairíonn XP curl WS2_32.dll, WLDAP32.dll, ADVAPI32.dll agus KERNEL32.dll go
+  díreach. Is comhpháirteanna Windows iad seo. Seiceálann an lódóir Windows a infhaighteacht.
 - Tuairiscíonn Curl Windows Schannel/WinSSL, ní tógáil OpenSSL. Tá a spleáchas comhbhrú breise tuairiscithe
   san áireamh go statach zlib. Níl aon bhreise seachtrach neamh-Windows DLL le feiceáil ina tábla um
   allmhairiú díreach.
@@ -355,18 +351,18 @@ deimhnithe go neamhspleách.
 
 - [MediaInfo téarmaí athdháilte](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 sprioc leabharlainne](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 sprioc leabharlainne](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 sprioc leabharlainne](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 sprioc leabharlainne](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Am rite curl lódóir](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Am rite curl lódóir](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Foinsí cúntóra cuachta agus a bhfógraí](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Foinsí cúntóra cuachta agus a bhfógraí](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib fógra](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib fógraí foinse](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 fógra](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 fógra](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 fógra](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Ceadúnas Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 tuairisc](https://github.com/MediaArea/MediaConch/blob/master/README.md)

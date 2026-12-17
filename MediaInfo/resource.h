@@ -5,7 +5,7 @@
 #define IDR_MENU                        101
 #define IDR_ACCELERATORS                102
 #define IDR_LICENSE                     103
-#define IDR_LIBRARY_2610                104
+#define IDR_LIBRARY_2612                104
 #define IDR_LIBRARY_2103                105
 #define IDR_LIBRARY_0760                106
 #define IDI_MEDIAINFO                   108

@@ -37,7 +37,7 @@ sisaldab `MediaInfo.exe` ja kombineeritud `license.txt` otse selle juurtes.
 
 Win32 vaataja on loodud kasutama Windows NT 4.0 APIs.
 
-Käivitatav fail sisaldab kolme x86 MediaInfo teeki: 26.10 praeguse Windows jaoks, 21.03 paketist Windows XP ja
+Käivitatav fail sisaldab kolme x86 MediaInfo teeki: 26.12 praeguse Windows jaoks, 21.03 paketist Windows XP ja
 0.7.60 paketist Windows 95–2000. Ainuüksi raamatukogu arhitektuur ei määra selle operatsioonisüsteemi
 ühilduvust. Vaataja proovib komplekteeritud teeke uusimast vanimani ja peatub pärast esimest edukat laadimist
 ja versioonipäringut.
@@ -155,7 +155,7 @@ Nende installijuurte all kontrollib avastus MediaInfo, MediaArea\MediaInfo, Medi
 MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Loetamatud asukohad ja ühildumatud
 DLLs jäetakse vahele. See ei skaneeri ketast rekursiivselt.
 
-Kui ühilduvat välist DLL ei leita, proovib vaataja manustatud versioone järgmises järjekorras: 26.10, 21.03,
+Kui ühilduvat välist DLL ei leita, proovib vaataja manustatud versioone järgmises järjekorras: 26.12, 21.03,
 0.7.60. See ekstraktib ja testib ühe versiooni korraga. Kui versioon on edukalt laaditud, siis vanemaid
 versioone ei ekstraheerita ega testita. Ainuüksi MediaInfo.exe levitamisest piisab; ühilduv väline DLL on
 alati prioriteetne ja seda saab iseseisvalt värskendada.
@@ -237,18 +237,14 @@ See toode kasutab MediaInfo teeki, autoriõigus (c) 2002-2026 MediaArea.net SARL
 
 | Ressurss | Arhitektuur | Komponendi teatatud versioon | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Tabeli teed on suhtelised MediaInfo projektikataloogi suhtes.
-
-Praegune raamatukogu teatab arendusversioonist; selle täpset allikat commit ei saa sellest versioonistringist
-taastada. Sellega kaasnev teatis kasutab ülesvoolu 8.11.0 autoriõiguse ja lubade teksti, mille
-litsentsitingimused on samuti arendussarjas olemas.
 
 ### Sisseehitatud komponendid
 
@@ -256,17 +252,17 @@ litsentsitingimused on samuti arendussarjas olemas.
 | --- | --- | --- |
 | MediaInfoLib | Tegelikud versioonid ja nõutavad Unicode'i ekspordid; muutmata tarnitud kahendfailid | Versioonispetsiifilised originaalautoriõigused, edasilevitamistingimused ja lahtiütlus |
 | ZenLib | Staatilised projektiviited ja manustatud ZenLib RTTI kõigis kolmes DLLs; täpseid lingitud versioone pole esitatud | zlib-stiilis ZenLib teade |
-| zlib | Manustatud inflate/deflate versiooni stringid: 1.3.2 MediaInfo 26.10, 1.2.11 21.03, 1.2.7 0.7.60; curl teatab lisaks 1.3.1 ja 1.2.8 | Kõigi viie versiooni originaalteatised zlib |
+| zlib | Manustatud inflate/deflate versiooni stringid: 1.4 MediaInfo 26.12, 1.2.11 21.03, 1.2.7 0.7.60; curl teatab lisaks 1.4 ja 1.2.8 | Kõigi nelja versiooni originaalteatised zlib |
 | TinyXML-2 | Sobivad kaasaegsed allika sihtmärgid ja binaarne RTTI; kaasatud pärandprojekti, kuid pole iseseisvalt tuvastatud eemaldatud pärandbinaarfailis | Algne Lee Thomason zlib-stiilis teade on säilinud |
 | Brian Gladman AES | Sisaldub mõlemas kaasaegses ülesvoolu teegi sihtmärgis koos vastavate lubavate allikateadetega | 1998–2013 levitamise teatis ja lahtiütlus |
 | Brian Gladman SHA-1/SHA-2 | Mõlemad kaasaegsed sihtmärgid; SHA-256 ja SHA-512 konstantsed tabelid esinevad mõlemas kaasaegses kahendfailis | 1998–2010 levitamise teatis ja lahtiütlus |
 | Brian Gladman HMAC | Nii kaasaegsed sihtmärgid kui ka nende curl/S3 lugejakood | Algne kolme tingimusega teatis, sealhulgas selle alternatiivse litsentsi lõik |
 | MD5 | Kaasaegsed allika sihtmärgid; Colin Plumb teostus sätestab selgesõnaliselt avaliku domeeni | Omistamine säilinud |
 | Base64 | Markus Ewald päis kõigis kolmes vastavas lähtepuus, krediteerides Bob Withers | Algne autorsuse omistamine säilinud; kvalifikatsioon allpool |
-| fmt | 26.10 sihtmärk ja fmt v11 format_error RTTI kahendkoodis | Algne MIT teatis, sealhulgas valikuline erand |
-| tfsxml | 26.10 allika sihtmärk | Algne MediaArea MIT teade |
+| fmt | 26.12 sihtmärk ja fmt v11 format_error RTTI kahendkoodis | Algne MIT teatis, sealhulgas valikuline erand |
+| tfsxml | 26.12 allika sihtmärk | Algne MediaArea MIT teade |
 | Android JNI liides | JNI_OnLoad ekspordivad tegelikult mõlemad kaasaegsed DLLs; kaasasolev JNI päis pärineb AOSP | AOSP autoriõigus ja täielik Apache litsents 2.0 |
-| libcurl | Tarnitakse x86 kahendfaile; tegelik versiooni eksport; dünaamiliselt kasutatav kaasaegne MediaInfo | Algsed curl teatised 8.11.0 ja 7.47.1 kohta |
+| libcurl | Tarnitakse x86 kahendfaile; tegelik versiooni eksport; dünaamiliselt kasutatav kaasaegne MediaInfo | Algsed curl teatised 8.23.0 ja 7.47.1 kohta |
 | Ametlikud aruannete tõlked | Kõik 38 muutmata CSV allikad MediaInfo v26.10 keelekataloogist; 37 mitteingliskeelsed tabelid on manustatud, samas kui inglise keeles kasutatakse DLL vaikeväärtusi | Sama projekti BSD-2-Clause teade on säilitatud kombineeritud teatises |
 | MediaInfo ikoon | Muutmata ametlik mitme pildi ikoon, allika versioon f057dd3649bc8692a83863b67770e22c9b9dd81a | Algne BSD-2-Clause teade ja omistamine |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -277,7 +273,7 @@ nendes kahendkoodides salvestatud, täpset versiooni ei nõuta.
 
 ### Valikulised komponendid ja süsteemiteegid
 
-- Windows teegiprojektid võimaldavad käitusaegse laadimise libcurl MediaInfo 26.10 ja 21.03 jaoks. MediaInfo
+- Windows teegiprojektid võimaldavad käitusaegse laadimise libcurl MediaInfo 26.12 ja 21.03 jaoks. MediaInfo
   0.7.60 ehitati MEDIAINFO_LIBCURL_NO-ga; selle kahendfail sisaldab ka puudega toe diagnostikat. Vaataja ei
   avasta, ei ekstrakti ega laadi kunagi selle komplekteeritud versiooni jaoks curl.
 - libmms on keelatud kõigis kolmes tarnitud Windows DLLs, mida kinnitavad nende manustatud keelatud
@@ -288,9 +284,9 @@ nendes kahendkoodides salvestatud, täpset versiooni ei nõuta.
 - Ühtegi pistikprogrammi FFmpeg ei levitata edasi.
 - MediaInfo DLLs impordib otse ainult KERNEL32.dll. See ei tähenda, et nende staatiliselt lingitud käitusaeg
   ja abikood puuduvad.
-- Praegune curl impordib otse WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll ja KERNEL32.dll. XP curl
-  impordib otse WS2_32.dll, WLDAP32.dll, ADVAPI32.dll ja KERNEL32.dll. Need on Windows komponendid. Nende
-  saadavust kontrollib laadur Windows.
+- Praegune curl impordib otse Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll ja
+  KERNEL32.dll. XP curl impordib otse WS2_32.dll, WLDAP32.dll, ADVAPI32.dll ja KERNEL32.dll. Need on Windows
+  komponendid. Nende saadavust kontrollib laadur Windows.
 - Curl raporteerib Windows Schannel/WinSSL, mitte OpenSSL järgu. Selle teatatud täiendav tihendussõltuvus on
   staatiliselt kaasatud zlib. Selle otseimpordi tabelis ei kuvata täiendavat välist mitte-Windows DLL.
 - Vaatajal endal puudub C/C++ käitusaja sõltuvus. Kaasasolevad kolmanda osapoole DLLs sisaldavad nende enda
@@ -325,18 +321,18 @@ käsitlemist tervikliku, sõltumatult sertifitseeritud SBOM-na.
 
 - [MediaInfo edasijagamise tingimused](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 teegi sihtmärk](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 teegi sihtmärk](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 teegi sihtmärk](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 teegi sihtmärk](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Käitusaegne curl laadur](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Käitusaegne curl laadur](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Komplekteeritud abiallikad ja nende teated](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Komplekteeritud abiallikad ja nende teated](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib teade](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib allika teated](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 teade](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 teade](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 teade](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Apache litsents 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 kirjeldus](https://github.com/MediaArea/MediaConch/blob/master/README.md)

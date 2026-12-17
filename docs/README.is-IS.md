@@ -36,7 +36,7 @@ Skjalasafnið inniheldur `MediaInfo.exe` og sameinaða `license.txt` beint við 
 
 Win32 áhorfandinn er hannaður til að nota Windows NT 4.0 APIs.
 
-Keyrslan inniheldur þrjú x86 MediaInfo söfn: 26.10 fyrir núverandi Windows, 21.03 úr Windows XP pakkanum og
+Keyrslan inniheldur þrjú x86 MediaInfo söfn: 26.12 fyrir núverandi Windows, 21.03 úr Windows XP pakkanum og
 0.7.60 úr Windows 95–2000 pakkanum. Arkitektúr bókasafns einn og sér ákvarðar ekki samhæfni stýrikerfisins.
 Áhorfandinn prófar búntsöfnin frá nýjustu til elstu og hættir eftir fyrstu hleðsluna og útgáfufyrirspurnina.
 
@@ -150,7 +150,7 @@ Undir þessum uppsetningarrótum athugar uppgötvun MediaInfo, MediaArea\MediaIn
 MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Ólæsilegum staðsetningum og
 ósamrýmanlegum DLLs er sleppt. Það skannar ekki afturkvæmt diskinn.
 
-Ef enginn samhæfur ytri DLL finnst, reynir áhorfandinn innbyggðu útgáfurnar í þessari röð: 26.10, 21.03,
+Ef enginn samhæfur ytri DLL finnst, reynir áhorfandinn innbyggðu útgáfurnar í þessari röð: 26.12, 21.03,
 0.7.60. Það dregur út og prófar eina útgáfu í einu. Þegar útgáfa hefur verið hlaðið inn eru eldri útgáfur
 hvorki teknar út né prófaðar. Það er nóg að dreifa MediaInfo.exe einum sér; samhæfður ytri DLL hefur alltaf
 forgang og hægt er að uppfæra hann sjálfstætt.
@@ -232,18 +232,14 @@ UTF-8 með CRLF og inniheldur áhorfanda, bókasöfn, kyrrstætt innbyggða íhl
 
 | Auðlind | Arkitektúr | Útgáfa tilkynnt af íhlutnum | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Slóðirnar í töflunni eru afstæðar við verkefnismöppuna MediaInfo.
-
-Núverandi bókasafn tilkynnir um þróunarútgáfu; Ekki er hægt að endurheimta nákvæmlega uppruna þess commit úr
-þeim útgáfustreng. Meðfylgjandi tilkynningu þess notar andstreymis 8.11.0 höfundarréttar- og leyfistextann, en
-leyfisskilmálar hans eru einnig til staðar í þróunaröðinni.
 
 ### Innbyggðir íhlutir
 
@@ -251,17 +247,17 @@ leyfisskilmálar hans eru einnig til staðar í þróunaröðinni.
 | --- | --- | --- |
 | MediaInfoLib | Raunverulegar útgáfur og nauðsynlegur Unicode útflutningur; óbreytt útgefin tvöfaldur | Útgáfusértækur upprunalegur höfundarréttur, endurdreifingarskilyrði og fyrirvari |
 | ZenLib | Statískar verkefnatilvísanir og innbyggð ZenLib RTTI í öllum þremur DLLs; nákvæmlega tengdar endurskoðanir eru ekki til staðar | zlib-stíl ZenLib tilkynning |
-| zlib | Innbyggðir inflate/deflate útgáfustrengir: 1.3.2 í MediaInfo 26.10, 1.2.11 í 21.03, 1.2.7 í 0.7.60; curl tilkynnir að auki 1.3.1 og 1.2.8 | Upprunalegar zlib tilkynningar fyrir allar fimm útgáfurnar |
+| zlib | Innbyggðir inflate/deflate útgáfustrengir: 1.4 í MediaInfo 26.12, 1.2.11 í 21.03, 1.2.7 í 0.7.60; curl tilkynnir að auki 1.4 og 1.2.8 | Upprunalegar zlib tilkynningar fyrir allar fjórar útgáfurnar |
 | TinyXML-2 | Samsvörun nútíma upprunamarkmiða og tvöfaldur RTTI; innifalinn í arfleifðarverkefninu, en ekki sjálfstætt auðkenndur í afleita arfleifðartvíundinni | Upprunalegri tilkynningu í Lee Thomason zlib stíl haldið |
 | Brian Gladman AES | Innifalið í bæði nútíma andstreymis bókasafnsmiðum, með samsvarandi heimildartilkynningum | 1998–2013 tilkynning um endurdreifingu og fyrirvari |
 | Brian Gladman SHA-1/SHA-2 | Bæði nútíma skotmörk; SHA-256 og SHA-512 stöðugar töflur til staðar í báðum nútíma tvítölum | 1998–2010 tilkynning um endurdreifingu og fyrirvari |
 | Brian Gladman HMAC | Bæði nútíma skotmörk og curl/S3 lesendakóði þeirra | Upprunaleg þriggja skilyrða tilkynning, þar á meðal málsgrein um varaleyfi |
 | MD5 | Nútíma uppspretta skotmörk; Colin Plumb framkvæmd tilgreinir beinlínis almenningseign | Eigninni haldið |
 | Base64 | Markus Ewald haus í öllum þremur samsvarandi upprunatré, sem gefur Bob Withers | Upprunalega höfundarrétting haldið; hæfi hér að neðan |
-| fmt | 26.10 markmið og fmt v11 format_error RTTI í tvöfalda | Upprunaleg MIT tilkynning, þar á meðal valfrjáls undantekning |
-| tfsxml | 26.10 upprunamarkmið | Upprunaleg MediaArea MIT tilkynning |
+| fmt | 26.12 markmið og fmt v11 format_error RTTI í tvöfalda | Upprunaleg MIT tilkynning, þar á meðal valfrjáls undantekning |
+| tfsxml | 26.12 upprunamarkmið | Upprunaleg MediaArea MIT tilkynning |
 | Android JNI tengi | JNI_OnLoad er í raun flutt út af bæði nútíma DLLs; meðfylgjandi JNI haus er frá AOSP | AOSP höfundarréttur og fullkomið Apache leyfi 2.0 |
-| libcurl | Meðfylgjandi x86 tvöfaldur; raunverulegur útflutningur á útgáfu; virkt notað af nútíma MediaInfo | Upprunalegar curl tilkynningar fyrir 8.11.0 og 7.47.1 |
+| libcurl | Meðfylgjandi x86 tvöfaldur; raunverulegur útflutningur á útgáfu; virkt notað af nútíma MediaInfo | Upprunalegar curl tilkynningar fyrir 8.23.0 og 7.47.1 |
 | Opinberar þýðingar skýrslna | Allar 38 óbreyttar CSV heimildir úr MediaInfo v26.10 tungumálaskránni; 37 töflur sem eru ekki enskar eru innfelldar, en enska notar DLL sjálfgefnar stillingar | Sama verkefni BSD-2-Clause tilkynning varðveitt í sameinuðu tilkynningunni |
 | MediaInfo táknmynd | Óbreytt opinbert fjölmyndatákn, endurskoðun uppruna f057dd3649bc8692a83863b67770e22c9b9dd81a | Upprunaleg BSD-2-Clause tilkynning og úthlutun |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -272,7 +268,7 @@ sem endurskoðun þeirra er ekki skráð í þessum tvöfalda skrám.
 
 ### Valfrjálsir íhlutir og kerfissöfn
 
-- Windows bókasafnsverkefnin gera libcurl sem hlaðið er keyrslutíma fyrir MediaInfo 26.10 og 21.03. MediaInfo
+- Windows bókasafnsverkefnin gera libcurl sem hlaðið er keyrslutíma fyrir MediaInfo 26.12 og 21.03. MediaInfo
   0.7.60 var smíðaður með MEDIAINFO_LIBCURL_NO; tvöfaldur þess inniheldur einnig greiningu fyrir fatlaða
   stuðning. Áhorfandinn uppgötvar aldrei, dregur út eða hleður curl fyrir þá búntútgáfu.
 - libmms er óvirkt í öllum þremur meðfylgjandi Windows DLLs, eins og staðfest er af innbyggðum óvirkum
@@ -283,9 +279,9 @@ sem endurskoðun þeirra er ekki skráð í þessum tvöfalda skrám.
 - Engin FFmpeg viðbót er endurdreifð.
 - MediaInfo DLLs flytur aðeins inn KERNEL32.dll beint. Þetta þýðir ekki að kyrrstöðutengdur keyrslutími þeirra
   og hjálparkóði séu ekki til.
-- Núverandi curl flytur beint inn WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll og KERNEL32.dll. XP curl
-  flytur beint inn WS2_32.dll, WLDAP32.dll, ADVAPI32.dll og KERNEL32.dll. Þetta eru Windows íhlutir. Aðgengi
-  þeirra er athugað af Windows hleðslutæki.
+- Núverandi curl flytur beint inn Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll
+  og KERNEL32.dll. XP curl flytur beint inn WS2_32.dll, WLDAP32.dll, ADVAPI32.dll og KERNEL32.dll. Þetta eru
+  Windows íhlutir. Aðgengi þeirra er athugað af Windows hleðslutæki.
 - Curl tilkynnir Windows Schannel/WinSSL, ekki OpenSSL byggingu. Tilkynnt viðbótarþjöppunarháð þess er
   statískt með zlib. Engin auka ytri utan Windows DLL birtist í beinum innflutningstöflu þess.
 - Áhorfandinn sjálfur er ekki háður C/C++ keyrslutíma. Meðfylgjandi þriðji aðili DLLs inniheldur sína eigin
@@ -320,18 +316,18 @@ fyrir að meðhöndla þessa birgða sem fullkomið, sjálfstætt vottað SBOM.
 
 - [MediaInfo endurdreifingarskilmálar](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 bókasafnsmarkmið](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 bókasafnsmarkmið](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 bókasafnsmarkmið](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 bókasafnsmarkmið](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Runtime curl hleðslutæki](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Runtime curl hleðslutæki](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Búnaðaraðstoðarheimildir og tilkynningar þeirra](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Búnaðaraðstoðarheimildir og tilkynningar þeirra](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib tilkynning](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib heimildartilkynningar](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 tilkynning](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 tilkynning](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 tilkynning](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Apache leyfi 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 lýsing](https://github.com/MediaArea/MediaConch/blob/master/README.md)

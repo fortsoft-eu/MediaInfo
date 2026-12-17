@@ -37,7 +37,7 @@ Arhiva sadrži `MediaInfo.exe` i kombinirani `license.txt` izravno u svom korije
 
 Preglednik Win32 dizajniran je za korištenje Windows NT 4.0 APIs.
 
-Izvršna datoteka uključuje tri biblioteke x86 MediaInfo: 26.10 za trenutni Windows, 21.03 iz paketa Windows XP
+Izvršna datoteka uključuje tri biblioteke x86 MediaInfo: 26.12 za trenutni Windows, 21.03 iz paketa Windows XP
 i 0.7.60 iz paketa Windows 95–2000. Sama arhitektura knjižnice ne određuje njezinu kompatibilnost s
 operativnim sustavom. Preglednik isprobava biblioteke u paketu od najnovije do najstarije i zaustavlja se
 nakon prvog uspješnog učitavanja i upita za verziju.
@@ -160,7 +160,7 @@ Ispod ovih instalacijskih korijena, otkrivanje provjerava MediaInfo, MediaArea\M
 MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Nečitljive lokacije i
 nekompatibilni DLLs su preskočeni. Ne skenira rekurzivno disk.
 
-Ako nije pronađen kompatibilni vanjski DLL, preglednik isprobava ugrađene verzije ovim redoslijedom: 26.10,
+Ako nije pronađen kompatibilni vanjski DLL, preglednik isprobava ugrađene verzije ovim redoslijedom: 26.12,
 21.03, 0.7.60. Ekstrahira i testira jednu po jednu verziju. Nakon što se verzija uspješno učita, starije
 verzije se ne izdvajaju niti testiraju. Dovoljna je samo distribucija MediaInfo.exe; kompatibilni vanjski DLL
 uvijek ima prioritet i može se neovisno ažurirati.
@@ -242,18 +242,14 @@ Ovaj proizvod koristi biblioteku MediaInfo, Autorska prava (c) 2002-2026 MediaAr
 
 | Resurs | Arhitektura | Verzija koju je prijavila komponenta | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Putanje u tablici relativne su u odnosu na direktorij projekta MediaInfo.
-
-Trenutna knjižnica izvješćuje o razvojnoj verziji; njegov točan izvor commit ne može se povratiti iz tog niza
-verzije. Njegova popratna obavijest koristi prethodni 8.11.0 tekst autorskih prava i dopuštenja, čiji su
-licencni uvjeti također prisutni u razvojnoj seriji.
 
 ### Ugrađene komponente
 
@@ -261,17 +257,17 @@ licencni uvjeti također prisutni u razvojnoj seriji.
 | --- | --- | --- |
 | MediaInfoLib | Stvarne verzije i potrebni Unicode izvozi; nepromijenjene isporučene binarne datoteke | Izvorna autorska prava specifična za verziju, uvjeti redistribucije i odricanje od odgovornosti |
 | ZenLib | Statičke reference projekta i ugrađeni ZenLib RTTI u sva tri DLLs; točne povezane revizije nisu navedene | Obavijest u stilu zlib ZenLib |
-| zlib | Ugrađeni nizovi inflate/deflate verzije: 1.3.2 u MediaInfo 26.10, 1.2.11 u 21.03, 1.2.7 u 0.7.60; curl dodatno izvješćuje 1.3.1 i 1.2.8 | Izvorne zlib obavijesti za svih pet verzija |
+| zlib | Ugrađeni nizovi inflate/deflate verzije: 1.4 u MediaInfo 26.12, 1.2.11 u 21.03, 1.2.7 u 0.7.60; curl dodatno izvješćuje 1.4 i 1.2.8 | Izvorne zlib obavijesti za sve četiri verzije |
 | TinyXML-2 | Usklađivanje modernih ciljeva izvora i binarnih RTTI; uključeni u naslijeđeni projekt, ali nisu neovisno identificirani u ogoljenoj naslijeđenoj binarnici | Izvorna obavijest u stilu Lee Thomason zlib zadržana |
 | Brian Gladman AES | Uključeno u obje suvremene upstream bibliotečke ciljeve, s odgovarajućim dopuštenim obavijestima o izvoru | 1998–2013 obavijest o ponovnoj distribuciji i odricanje od odgovornosti |
 | Brian Gladman SHA-1/SHA-2 | Obje moderne mete; SHA-256 i SHA-512 konstantne tablice prisutne u obje moderne binarne datoteke | 1998–2010 obavijest o ponovnoj distribuciji i odricanje od odgovornosti |
 | Brian Gladman HMAC | Obje moderne mete i njihov kod čitača curl/S3 | Izvorna obavijest s tri uvjeta, uključujući paragraf alternativne licence |
 | MD5 | Suvremeni izvorni ciljevi; Implementacija Colin Plumb eksplicitno navodi javnu domenu | Atribucija zadržana |
 | Base64 | Markus Ewald zaglavlje u sva tri odgovarajuća izvorna stabla, pripisujući Bob Withers | Izvorno pripisivanje autorstva zadržano; kvalifikacija u nastavku |
-| fmt | 26.10 cilj i fmt v11 format_error RTTI u binarnom obliku | Izvorna MIT obavijest, uključujući neobveznu iznimku |
-| tfsxml | 26.10 izvorni cilj | Izvorna MediaArea MIT obavijest |
+| fmt | 26.12 cilj i fmt v11 format_error RTTI u binarnom obliku | Izvorna MIT obavijest, uključujući neobveznu iznimku |
+| tfsxml | 26.12 izvorni cilj | Izvorna MediaArea MIT obavijest |
 | Android JNI sučelje | JNI_OnLoad zapravo izvoze oba moderna DLLs; uključeno JNI zaglavlje je iz AOSP | AOSP autorsko pravo i potpuna Apache licenca 2.0 |
-| libcurl | Isporučene x86 binarne datoteke; izvoz stvarne verzije; dinamički koristi moderni MediaInfo | Izvorne curl obavijesti za 8.11.0 i 7.47.1 |
+| libcurl | Isporučene x86 binarne datoteke; izvoz stvarne verzije; dinamički koristi moderni MediaInfo | Izvorne curl obavijesti za 8.23.0 i 7.47.1 |
 | Službeni prijevodi izvješća | Svi 38 neizmijenjeni CSV izvori iz jezičnog imenika MediaInfo v26.10; 37 neengleske tablice su ugrađene, dok engleski koristi zadane DLL | Obavijest o istom projektu BSD-2-Clause zadržana je u kombiniranoj obavijesti |
 | MediaInfo ikona | Nemodificirana službena ikona s više slika, revizija izvora f057dd3649bc8692a83863b67770e22c9b9dd81a | Izvorna BSD-2-Clause obavijest i atribucija |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -282,7 +278,7 @@ ovisnosti čija revizija nije zabilježena u tim binarnim datotekama.
 
 ### Izborne komponente i sistemske biblioteke
 
-- Projekti knjižnice Windows omogućuju libcurl s učitavanjem vremena izvođenja za MediaInfo 26.10 i 21.03.
+- Projekti knjižnice Windows omogućuju libcurl s učitavanjem vremena izvođenja za MediaInfo 26.12 i 21.03.
   MediaInfo 0.7.60 izgrađen je s MEDIAINFO_LIBCURL_NO; njegova binarna datoteka također sadrži dijagnostiku
   onemogućene podrške. Gledatelj nikada ne otkriva, izdvaja ili učitava curl za tu verziju paketa.
 - libmms je onemogućen u sva tri isporučena Windows DLLs, što potvrđuju njihove ugrađene poruke o onemogućenoj
@@ -294,9 +290,9 @@ ovisnosti čija revizija nije zabilježena u tim binarnim datotekama.
 - Nijedan FFmpeg dodatak se ne distribuira dalje.
 - MediaInfo DLLs izravno uvozi samo KERNEL32.dll. To ne znači da njihovo statički povezano vrijeme izvođenja i
   pomoćni kod nedostaju.
-- Trenutačni curl izravno uvozi WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll i KERNEL32.dll. XP curl
-  izravno uvozi WS2_32.dll, WLDAP32.dll, ADVAPI32.dll i KERNEL32.dll. Ovo su komponente Windows. Njihovu
-  dostupnost provjerava učitavač Windows.
+- Trenutačni curl izravno uvozi Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll i
+  KERNEL32.dll. XP curl izravno uvozi WS2_32.dll, WLDAP32.dll, ADVAPI32.dll i KERNEL32.dll. Ovo su
+  komponente Windows. Njihovu dostupnost provjerava učitavač Windows.
 - Curl izvješćuje Windows Schannel/WinSSL, a ne OpenSSL međugradnju. Njegova prijavljena dodatna ovisnost o
   kompresiji statički je uključena zlib. Nikakav dodatni vanjski ne-Windows DLL ne pojavljuje se u njegovoj
   tablici izravnog uvoza.
@@ -332,18 +328,18 @@ tretiranje ovog inventara kao potpunog, neovisno certificiranog SBOM.
 
 - [MediaInfo uvjeti redistribucije](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [MediaInfo 26.10 cilj knjižnice](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [MediaInfo 26.12 cilj knjižnice](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 21.03 cilj knjižnice](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [MediaInfo 0.7.60 cilj knjižnice](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Runtime curl loader](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Runtime curl loader](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Skupni pomoćni izvori i njihove obavijesti](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Skupni pomoćni izvori i njihove obavijesti](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [ZenLib obavijest](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [zlib izvorne obavijesti](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 obavijest](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 obavijest](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 obavijest](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Apache licenca 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 opis](https://github.com/MediaArea/MediaConch/blob/master/README.md)

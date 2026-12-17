@@ -38,7 +38,7 @@ racine.
 
 La visionneuse Win32 est conçue pour utiliser Windows NT 4.0 APIs.
 
-L'exécutable comprend trois bibliothèques x86 MediaInfo : 26.10 pour le Windows actuel, 21.03 du package
+L'exécutable comprend trois bibliothèques x86 MediaInfo : 26.12 pour le Windows actuel, 21.03 du package
 Windows XP et 0.7.60 du package Windows 95–2000. L'architecture d'une bibliothèque ne détermine pas à elle
 seule sa compatibilité avec le système d'exploitation. Le visualiseur essaie les bibliothèques groupées de la
 plus récente à la plus ancienne et s'arrête après la première requête de chargement et de version réussie.
@@ -176,7 +176,7 @@ MediaArea.net\MediaInfo, Programs\MediaInfo, Programs\MediaArea\MediaInfo. Les e
 DLLs incompatibles sont ignorés. Il n'analyse pas le disque de manière récursive.
 
 Si aucun DLL externe compatible n'est trouvé, le visualiseur essaie les versions intégrées dans cet ordre :
-26.10, 21.03, 0.7.60. Il extrait et teste une version à la fois. Une fois qu'une version est chargée avec
+26.12, 21.03, 0.7.60. Il extrait et teste une version à la fois. Une fois qu'une version est chargée avec
 succès, les anciennes versions ne sont ni extraites ni testées. La distribution de MediaInfo.exe seule est
 suffisante ; un DLL externe compatible est toujours prioritaire et peut être mis à jour indépendamment.
 
@@ -266,19 +266,14 @@ Ce produit utilise la bibliothèque MediaInfo, Copyright (c) 2002-2026 MediaArea
 
 | Ressource | Architecture | Version rapportée par le composant | SHA-256 |
 | --- | --- | --- | --- |
-| Resources/lib/26.10/MediaInfo.dll | x86 | 26.10 | E73027A1577084135425AA013D46C8B2985AD142CCF04F1ADB301B9A9CFB78F8 |
+| Resources/lib/26.12/MediaInfo.dll | x86 | 26.12 | 3B7C03AB41AB985F7899B3500A7C78E4B8C1A1D0C1CB3943B202698998F90295 |
 | Resources/lib/21.03/MediaInfo.dll | x86 | 21.03 | EBBF1C371702F3DC39CA23D619C47EDF97E66A95AEABE725284F1402D8F3E58A |
 | Resources/lib/0.7.60/MediaInfo.dll | x86 | 0.7.60 | A26C07BCC25FA01A40E6888D02EABD59AA8DB2ABF6F5195481228D3A91D04441 |
-| Resources/lib/26.10/libcurl.dll | x86 | 8.11.0-DEV, Schannel, zlib 1.3.1 | DCF136C84F3A4FBEAE2B317FE36D7F11225B56FBA3343AF4BBA8706B3F46F334 |
+| Resources/lib/26.12/libcurl.dll | x86 | 8.23.0, Schannel, zlib 1.4 | 7183B719737E451EDF0383632FC4F0D1F6731D68435F8EC2328BC01BBA4B983B |
 | Resources/lib/21.03/libcurl.dll | x86 | 7.47.1, WinSSL, zlib 1.2.8 | 21025CAC8089F1E570EE083D8CFD6311C2C51E97094A9FCD8C7A0B544C22CB48 |
 | Resources/lib/libwebp.dll | x86 | 1.1.0 | 9986023BB6FF5510A157919F0CD958A94800EC6A1D981F3403A9648BEDFEE575 |
 
 Les chemins du tableau sont relatifs au dossier du projet MediaInfo.
-
-La bibliothèque actuelle rapporte une version de développement ; sa source exacte commit ne peut pas être
-récupérée à partir de cette chaîne de version. La notice qui l'accompagne utilise le texte de droit d'auteur
-et d'autorisation 8.11.0 en amont, dont les conditions de licence sont également présentes dans la série de
-développement.
 
 ### Composants incorporés
 
@@ -286,17 +281,17 @@ développement.
 | --- | --- | --- |
 | MediaInfoLib | Versions actuelles et exportations Unicode requises ; binaires fournis inchangés | Copyright original spécifique à la version, conditions de redistribution et clause de non-responsabilité |
 | ZenLib | Références de projet statiques et ZenLib RTTI intégré dans les trois DLLs ; révisions liées exactes non fournies | Avis ZenLib de style zlib |
-| zlib | Chaînes de version inflate/deflate intégrées : 1.3.2 dans MediaInfo 26.10, 1.2.11 dans 21.03, 1.2.7 dans 0.7.60 ; curl signale en outre 1.3.1 et 1.2.8 | Avis zlib originaux pour les cinq versions |
+| zlib | Chaînes de version inflate/deflate intégrées : 1.4 dans MediaInfo 26.12, 1.2.11 dans 21.03, 1.2.7 dans 0.7.60 ; curl signale en outre 1.4 et 1.2.8 | Avis zlib originaux pour les quatre versions |
 | TinyXML-2 | Correspondance des cibles sources modernes et du binaire RTTI ; inclus dans le projet hérité, mais non identifié de manière indépendante dans le binaire hérité supprimé | Avis original de style Lee Thomason zlib conservé |
 | Brian Gladman AES | Inclus dans les deux cibles de bibliothèques modernes en amont, avec des avis de source permissifs correspondants | Avis de redistribution et clause de non-responsabilité 1998–2013 |
 | Brian Gladman SHA-1/SHA-2 | Les deux cibles modernes ; Tables constantes SHA-256 et SHA-512 présentes dans les deux binaires modernes | Avis de redistribution et clause de non-responsabilité 1998–2010 |
 | Brian Gladman HMAC | Les deux cibles modernes et leur code de lecteur curl/S3 | Avis original de trois conditions, y compris son paragraphe de licence alternative |
 | MD5 | Cibles sources modernes ; La mise en œuvre de Colin Plumb indique explicitement le domaine public | Attribution conservée |
 | Base64 | En-tête Markus Ewald dans les trois arborescences sources correspondantes, créditant Bob Withers | Attribution de la paternité originale conservée ; qualification ci-dessous |
-| fmt | 26.10 cible et fmt v11 format_error RTTI dans le binaire | Avis MIT original, y compris une exception facultative |
-| tfsxml | 26.10 source cible | Avis original MediaArea MIT |
+| fmt | 26.12 cible et fmt v11 format_error RTTI dans le binaire | Avis MIT original, y compris une exception facultative |
+| tfsxml | 26.12 source cible | Avis original MediaArea MIT |
 | Interface Android JNI | JNI_OnLoad est en fait exporté par les deux DLLs modernes ; l'en-tête JNI inclus provient de AOSP | AOSP copyright et licence Apache complète 2.0 |
-| libcurl | Fichiers binaires x86 fournis ; exportations de la version actuelle ; utilisé dynamiquement par le MediaInfo moderne | Avis curl originaux pour 8.11.0 et 7.47.1 |
+| libcurl | Fichiers binaires x86 fournis ; exportations de la version actuelle ; utilisé dynamiquement par le MediaInfo moderne | Avis curl originaux pour 8.23.0 et 7.47.1 |
 | Traductions officielles des rapports | Toutes les sources CSV non modifiées 38 du répertoire de langues MediaInfo v26.10 ; Les tableaux 37 non anglais sont intégrés, tandis que l'anglais utilise les valeurs par défaut DLL | Même projet Avis BSD-2-Clause retenu dans l'avis combiné |
 | Icône MediaInfo | Icône multi-images officielle non modifiée, révision source f057dd3649bc8692a83863b67770e22c9b9dd81a | Avis original BSD-2-Clause et attribution |
 | libwebp | WebPEncodeLosslessBGRA, WebPFree; 1.1.0; x86 | BSD-3-Clause; PATENTS |
@@ -307,7 +302,7 @@ de version exacte n'est faite pour les dépendances dont la révision n'est pas 
 
 ### Composants facultatifs et bibliothèques système
 
-- Les projets de bibliothèque Windows activent libcurl chargé au moment de l'exécution pour MediaInfo 26.10 et
+- Les projets de bibliothèque Windows activent libcurl chargé au moment de l'exécution pour MediaInfo 26.12 et
   21.03. MediaInfo 0.7.60 a été construit avec MEDIAINFO_LIBCURL_NO ; son binaire contient également le
   diagnostic de support désactivé. Le spectateur ne découvre, n'extrait ou ne charge jamais curl pour cette
   version groupée.
@@ -320,9 +315,9 @@ de version exacte n'est faite pour les dépendances dont la révision n'est pas 
 - Aucun plugin FFmpeg n'est redistribué.
 - Le MediaInfo DLLs importe directement uniquement KERNEL32.dll. Cela ne signifie pas que leur environnement
   d'exécution et leur code d'assistance liés statiquement sont absents.
-- Le curl actuel importe directement WS2_32.dll, bcrypt.dll, ADVAPI32.dll, CRYPT32.dll et KERNEL32.dll. XP
-  curl importe directement WS2_32.dll, WLDAP32.dll, ADVAPI32.dll et KERNEL32.dll. Ce sont des composants
-  Windows. Leur disponibilité est vérifiée par le chargeur Windows.
+- Le curl actuel importe directement Secur32.dll, IPHLPAPI.DLL, WS2_32.dll, bcrypt.dll, ADVAPI32.dll,
+  CRYPT32.dll et KERNEL32.dll. XP curl importe directement WS2_32.dll, WLDAP32.dll, ADVAPI32.dll et
+  KERNEL32.dll. Ce sont des composants Windows. Leur disponibilité est vérifiée par le chargeur Windows.
 - Curl rapporte Windows Schannel/WinSSL, pas une version OpenSSL. Sa dépendance de compression supplémentaire
   signalée est incluse statiquement zlib. Aucun DLL externe non-Windows supplémentaire n'apparaît dans son
   tableau d'importation directe.
@@ -361,18 +356,18 @@ SBOM complet et certifié de manière indépendante.
 
 - [Conditions de redistribution MediaInfo](https://mediaarea.net/en/MediaInfo/License)
 - 
-  [Cible de la bibliothèque MediaInfo 26.10](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
+  [Cible de la bibliothèque MediaInfo 26.12](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Project/MSVC2022/Library/MediaInfoLib.vcxproj)
 - 
   [Cible de la bibliothèque MediaInfo 21.03](https://github.com/MediaArea/MediaInfoLib/blob/v21.03/Project/MSVC2015/Library/MediaInfoLib.vcxproj)
 - 
   [Cible de la bibliothèque MediaInfo 0.7.60](https://github.com/MediaArea/MediaInfoLib/blob/v0.7.60/Project/MSVC2005/Library/MediaInfoLib.vcproj)
 - 
-  [Chargeur d'exécution curl](https://github.com/MediaArea/MediaInfoLib/blob/v26.10/Source/MediaInfo/Reader/Reader_libcurl.cpp)
+  [Chargeur d'exécution curl](https://github.com/MediaArea/MediaInfoLib/blob/v26.12/Source/MediaInfo/Reader/Reader_libcurl.cpp)
 - 
-  [Sources d'aide groupées et leurs notifications](https://github.com/MediaArea/MediaInfoLib/tree/v26.10/Source/ThirdParty)
+  [Sources d'aide groupées et leurs notifications](https://github.com/MediaArea/MediaInfoLib/tree/v26.12/Source/ThirdParty)
 - [Avis ZenLib](https://github.com/MediaArea/ZenLib/blob/master/License.txt)
 - [Avis de source zlib](https://github.com/madler/zlib/blob/v1.3.2/zlib.h)
-- [curl 8.11.0 avis](https://github.com/curl/curl/blob/curl-8_11_0/COPYING)
+- [curl 8.23.0 avis](https://github.com/curl/curl/blob/curl-8_23_0/COPYING)
 - [curl 7.47.1 avis](https://github.com/curl/curl/blob/curl-7_47_1/COPYING)
 - [Licence Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 - [MediaArea Base64 description](https://github.com/MediaArea/MediaConch/blob/master/README.md)
